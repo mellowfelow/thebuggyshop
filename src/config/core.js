@@ -49,8 +49,7 @@ export const CONTACT = {
 
 export const SHOP = {
   minOrder: 250, // Minimum order threshold in AUD
-  freeShippingThreshold: 0,
-  shippingFee: 495, // Flat-rate hydraulic tail-lift delivery to property gates nationwide
+  freightSummary: 'Freight is calculated at checkout from your delivery postcode and what you order.', // rates: src/config/freight.js
   cryptoDiscount: 10, // 10% discount for BTC / USDT payments
   paymentMethods: ['bank-transfer', 'pay-id', 'pay-in-4', 'crypto-BTC', 'crypto-USDT'],
   gstIncluded: true,
@@ -142,7 +141,7 @@ export const BRAND = {
   ],
   differentiation: [
     'Over 6,300+ verified customer reviews collected since 2014 with a 4.9/5.0 average satisfaction rating from Australian golfers, farmers, and fleet managers.',
-    'Australia-wide flat-rate hydraulic tail-lift delivery directly to your home, golf clubhouse, or rural property gate with zero hidden fees.',
+    'Australia-wide delivery to your home, golf clubhouse or rural property gate, with freight shown at checkout before you order.',
     'Every golf buggy for sale is delivered 95%+ pre-assembled — pre-tested, battery-conditioned, and drive-away ready.',
     'Extensive selection: New & used golf buggies for sale, 4x4 off road buggies, remote control golf trolleys, push buggies with seat, and MGI compatible accessories.',
     'Over 20 years of Australian golf buggy and cart sales (Est. 2004) with a Queensland spare parts inventory.',

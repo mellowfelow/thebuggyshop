@@ -209,7 +209,9 @@ function breakdownHtml(order) {
   if (order.subtotal) rows.push(row('Subtotal', money(order.subtotal)));
   if (order.bundleDiscount > 0) rows.push(row('Bundle discount (5% off accessories &amp; parts)', '-' + money(order.bundleDiscount), '#047857', true));
   if (order.discount > 0) rows.push(row('Crypto settlement rebate', '-' + money(order.discount), '#047857', true));
-  if (order.shipping > 0) rows.push(row('Tail-lift freight', money(order.shipping)));
+  if (order.freight?.lines?.length) {
+    order.freight.lines.forEach((l) => rows.push(row(`${escapeHtml(l.label)} to ${escapeHtml(order.freight.zoneName)} ${escapeHtml(order.freight.postcode)}`, money(l.amount))));
+  } else if (order.shipping > 0) rows.push(row('Freight', money(order.shipping)));
   rows.push(row('Total', money(order.total || 0), '#0F172A', true));
   return `<table width="100%" border="0" cellpadding="0" cellspacing="0" style="margin-top: 8px;">${rows.join('')}</table>`;
 }

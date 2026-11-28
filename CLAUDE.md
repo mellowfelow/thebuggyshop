@@ -25,7 +25,7 @@ Never hand-edit generated files (`llms.txt`, `.well-known/*`, `vercel.json`) —
 - One primary keyword per page. Title <= 60 characters with the primary keyword first and NO ellipsis; meta description 130-155 characters; the keyword in the H1 and first 150 words; a plain-language definition sentence first.
 - The home page owns "golf buggy"; /shop/ owns "golf buggy for sale". Parent and child categories must not share target keywords.
 - FAQ answers and blog numbers are computed from product data (`src/config/faq.js`, `src/config/posts.js`); never hand-type a price into them.
-- Never claim "free delivery": freight is a flat $495.
+- Never claim "free" or "flat-rate" delivery, and never hand-type a freight price: use the freight calculator (crosscheck B22).
 - Blog guides live in `src/config/guides-*.js` (plus `guides-extra*.js`); every price comes from the product data. Never put a spec, weight or feature in a golf-gear guide unless the product record carries it.
 - Brand and category pages with no products are `noindex` and stay out of the sitemap until stock arrives (crosscheck B18d). No repair or servicing service is offered: do not build or claim one.
 - Lithium battery packs carry the 5-year Australian replacement warranty (crosscheck B18a). Brosnan Golf is a competitor retailer, not a brand to target.
@@ -48,5 +48,5 @@ Never hand-edit generated files (`llms.txt`, `.well-known/*`, `vercel.json`) —
 - HQ: QLD, Australia.
 - Phone & WhatsApp: +61 480 811 308 (Display: 0480 811 308).
 - Payment: PayID, Bank Transfer (EFT), Commercial Chattel Invoice, 10% Crypto rebate (BTC/USDT).
-- Shipping: Flat-rate hydraulic tail-lift gate delivery nationwide.
+- Shipping: Dispatched from Brisbane 4000. Freight is calculated at checkout from the delivery postcode and the order (rates in `src/config/freight.js`, maths in `lib/freight.js`, sources in `docs/FREIGHT.md`).
 No invented statistics, awards, press, or named clients. Ever.

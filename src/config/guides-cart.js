@@ -88,7 +88,7 @@ A dealer costs more, but the cart is checked, the listing states the battery and
 
 ${table(['Used cart', 'Price', 'Warranty'], used.map((p) => [pl(p.slug), $(p.price), spec(p, 'warranty')]))}
 
-Delivery is a flat ${$(F.ship)} Australia-wide by tail-lift truck. See all [used golf carts for sale](/shop/used-golf-buggies/).
+Freight is calculated at checkout from your delivery postcode and what you order. See all [used golf carts for sale](/shop/used-golf-buggies/).
 
 ## A 10-point used golf cart checklist
 

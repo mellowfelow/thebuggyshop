@@ -5,6 +5,7 @@
 // Road-rule answers are written cautiously: have them reviewed before changing them.
 import { PRODUCTS } from './products.js';
 import { LOCATIONS } from './locations.js';
+import { calculateFreight } from '../../lib/freight.js';
 
 const money = (n) => '$' + Math.round(n).toLocaleString('en-AU');
 const range = (f) => { const l = PRODUCTS.filter(f).map((p) => p.price); return { min: Math.min(...l), max: Math.max(...l) }; };
@@ -16,7 +17,10 @@ const pr = (frag) => { const p = PRODUCTS.find((x) => x.name.includes(frag)); if
 const inGroup = (c, s) => PRODUCTS.filter((p) => p.category === c && (!s || s === '*' || p.subcategory === s)).map((p) => p.price);
 const lo = (c, s) => money(Math.min(...inGroup(c, s)));
 const hi = (c, s) => money(Math.max(...inGroup(c, s)));
-const SHIP = 495; // flat-rate hydraulic tail-lift freight (SHOP.shippingFee)
+// Freight examples are worked out by the checkout calculator, so an answer can never disagree with the cart.
+const freightFor = (product, postcode) => calculateFreight([{ quantity: 1, shipping: product.shipping }], postcode).total;
+const exampleCart = PRODUCTS.find((p) => p.category === 'luxury-golf-carts' && p.subcategory !== 'used');
+const cartTo = (postcode) => money(freightFor(exampleCart, postcode));
 
 const d = {
   push: range((p) => p.category === 'push-pull-golf-buggies'),
@@ -33,7 +37,7 @@ const d = {
 };
 
 /** Shared facts so blog posts and FAQs always quote the same numbers. */
-export const FACTS = { ...d, ship: SHIP };
+export const FACTS = { ...d, freightFor, cartTo };
 export { money };
 
 export const FAQ_THEMES = ['Buying & prices', 'Delivery, payment & warranty', 'Speed, range & charging', 'Batteries & chargers', 'Parts & troubleshooting', 'Golf clubs & gear', 'Kids buggies', 'Road rules & licences', 'Off-road buggies'];
@@ -62,26 +66,26 @@ const g = {
 // One delivery and one price answer per city page, from each city's own data (locations.js) and the shop facts.
 const cityFaqs = LOCATIONS.flatMap((l) => [
   { id: `delivery-${l.slug}`, theme: 'Delivery, payment & warranty', pages: [`/golf-buggies/${l.slug}/`], question: `How long does golf buggy delivery to ${l.name} take?`,
-    answer: `Estimated delivery is ${l.deliveryTime}. We ship from Queensland by hydraulic tail-lift truck for a flat ${money(SHIP)} per order, direct to your clubhouse, garage or property gate in ${l.state}. Timing is confirmed when your order is dispatched.`,
+    answer: `Estimated delivery is ${l.deliveryTime}. We ship from Brisbane and price freight at checkout: one ride-on cart to postcode ${l.postcode} is ${cartTo(l.postcode)}, delivered to your gate or clubhouse. Timing is confirmed when your order is dispatched.`,
     cta: { href: '/shipping/', label: 'Read the shipping details' } },
   { id: `price-${l.slug}`, theme: 'Buying & prices', pages: [`/golf-buggies/${l.slug}/`], question: `How much does a golf buggy cost in ${l.name}?`,
-    answer: `Prices are the same Australia-wide and include GST. Push golf buggies start at ${money(d.push.min)}, electric walk-behind buggies at ${money(d.walk.min)} and new ride-on carts at ${money(d.cart.min)}, plus a flat ${money(SHIP)} delivery to ${l.name}. Accessories and parts are 5% off when your order includes a buggy or cart, so compare models before you order.`,
+    answer: `Prices are the same Australia-wide and include GST. Push golf buggies start at ${money(d.push.min)}, electric walk-behind buggies at ${money(d.walk.min)} and new ride-on carts at ${money(d.cart.min)}, plus freight to ${l.name}, priced at checkout. Accessories and parts are 5% off when your order includes a buggy or cart, so compare models before you order.`,
     cta: { href: '/shop/', label: 'Browse golf buggies for sale' } },
 ]);
 
 export const FAQ_BANK = [
   // ---------------- homepage set
   { id: 'cost-buggy', home: true, theme: 'Buying & prices', pages: ['/', '/shop/'], question: 'How much does a golf buggy cost in Australia?',
-    answer: `Push golf buggies start at ${money(d.push.min)}. Electric walk-behind buggies run from ${money(d.walk.min)}, and remote-control models from ${money(d.remote.min)}. Ride-on golf carts start at ${money(d.cart.min)}. All prices include GST and delivery is a flat ${money(SHIP)} Australia-wide. Compare every model and filter by price in our shop.`,
+    answer: `Push golf buggies start at ${money(d.push.min)}. Electric walk-behind buggies run from ${money(d.walk.min)}, and remote-control models from ${money(d.remote.min)}. Ride-on golf carts start at ${money(d.cart.min)}. All prices include GST and freight is priced at checkout by postcode. Compare every model and filter by price in our shop.`,
     cta: { href: '/shop/', label: 'Browse all golf buggies' } },
   { id: 'cost-cart', home: true, theme: 'Buying & prices', pages: ['/', '/shop/luxury-golf-carts/'], question: 'How much does an electric golf cart cost?',
-    answer: `New electric golf carts start at ${money(d.cart.min)} for a 2-seater, and 4 to 6 seat carts start at ${money(d.cart46.min)}. Used and ex-fleet carts start from ${money(d.usedCart.min)}. Prices include GST, and delivery is a flat ${money(SHIP)} Australia-wide. Browse every cart in our golf cart range.`,
+    answer: `New electric golf carts start at ${money(d.cart.min)} for a 2-seater, and 4 to 6 seat carts start at ${money(d.cart46.min)}. Used and ex-fleet carts start from ${money(d.usedCart.min)}. Prices include GST, and freight is priced at checkout by postcode. Browse every cart in our golf cart range.`,
     cta: { href: '/shop/luxury-golf-carts/', label: 'See golf carts for sale' } },
   { id: 'best-electric', home: true, theme: 'Buying & prices', pages: ['/', '/shop/electric-golf-buggies/'], question: 'What is the best electric golf buggy in Australia?',
     answer: `For most golfers, a lithium remote-control or walk-behind buggy from MGI, Motocaddy, PowaKaddy or Stewart Golf is the right pick. Our electric range runs from ${money(d.elec.min)} to ${money(d.elec.max)}. Choose remote control for hands-free, or walk-behind to save money. Compare them in our electric golf buggy range.`,
     cta: { href: '/shop/electric-golf-buggies/', label: 'Compare electric golf buggies' } },
   { id: 'delivery', home: true, theme: 'Delivery, payment & warranty', pages: ['/', '/golf-buggies/', '/shipping/', '/wholesale/'], question: 'Do you deliver golf buggies Australia-wide?',
-    answer: `Yes. We deliver nationwide by hydraulic tail-lift truck to your property gate or clubhouse for a flat ${money(SHIP)} per order. We are based in Queensland and ship to every state. Call 0480 811 308 or check delivery times for your city.`,
+    answer: `Yes. We deliver nationwide by hydraulic tail-lift truck to your property gate or clubhouse with freight priced at checkout from your postcode and order. We dispatch from Brisbane to every state. Call 0480 811 308 or check delivery times for your city.`,
     cta: { href: '/golf-buggies/', label: 'Delivery by city' } },
   { id: 'payment', home: true, theme: 'Delivery, payment & warranty', pages: ['/', '/shipping/', '/wholesale/'], question: 'What payment options do you offer?',
     answer: 'Pay by bank transfer (Osko or EFT), PayID, or split the cost into four equal payments at 0% interest. Pay with Bitcoin or USDT and take 10% off. All prices include GST. You choose at checkout and we email payment details with your order reference. See our finance options.',
@@ -151,7 +155,7 @@ export const FAQ_BANK = [
     answer: `AC means the cart uses an alternating-current motor. It is more efficient than an older DC motor, has no brushes to wear out and supports regenerative braking on hills. Our ECAR Lithium A2 and A4 carts use 4.0kW AC systems. Browse golf carts for sale to compare.`,
     cta: { href: '/shop/luxury-golf-carts/', label: "Browse golf carts for sale" } },
   { id: 'used-cart-price', theme: 'Buying & prices', pages: ['/faq/', '/shop/used-golf-buggies/'], question: "How much is a used golf cart in Australia?",
-    answer: `Our used and ex-lease golf carts run from ${lo('luxury-golf-carts', 'used')} to ${hi('luxury-golf-carts', 'used')}, with an ex-demo MGI buggy at ${pr('Ex-Demo MGI')}. Price depends on seats, battery type and age. See used golf carts for the current list. Delivery is flat-rate by tail-lift truck, Australia-wide.`,
+    answer: `Our used and ex-lease golf carts run from ${lo('luxury-golf-carts', 'used')} to ${hi('luxury-golf-carts', 'used')}, with an ex-demo MGI buggy at ${pr('Ex-Demo MGI')}. Price depends on seats, battery type and age. See used golf carts for the current list. Carts travel Australia-wide by vehicle transport, priced at checkout.`,
     cta: { href: '/shop/used-golf-buggies/', label: "See used golf buggies" } },
   { id: 'wedge-sand', theme: 'Golf clubs & gear', pages: ['/faq/', '/shop/wedges-and-putters/'], question: "What degrees is a sand wedge?",
     answer: `A sand wedge is usually 54 to 56 degrees of loft, although sets range from 52 to 58 degrees. It is used for bunker shots and short pitches around the green. Choose its loft to sit 4 to 6 degrees above your gap wedge. See golf wedges.`,
@@ -319,40 +323,40 @@ export const FAQ_BANK = [
 
   // ---------------- buying-intent answers (Nov 2026), written from the searches people make before they buy
   { id: 'buy-dune', theme: 'Off-road buggies', pages: ['/faq/', '/shop/dune-buggies/'], question: 'Where can I buy a dune buggy in Australia?',
-    answer: `You can buy a dune buggy online from The Buggy Shop and have it delivered to NSW, Queensland, Victoria, Western Australia or any other state for a flat ${money(SHIP)}. We list ${g.dune.n} dune buggies from ${money(g.dune.min)} to ${money(g.dune.max)}, including GMX, Crossfire, MJ Motor and MXR models. Message us on WhatsApp to check stock before you order.`,
+    answer: `You can buy a dune buggy online from The Buggy Shop and have it delivered to NSW, Queensland, Victoria, Western Australia or any other state, with freight priced at checkout. We list ${g.dune.n} dune buggies from ${money(g.dune.min)} to ${money(g.dune.max)}, including GMX, Crossfire, MJ Motor and MXR models. Message us on WhatsApp to check stock before you order.`,
     cta: { href: '/shop/dune-buggies/', label: 'Buy a dune buggy' } },
   { id: 'cheap-dune', theme: 'Off-road buggies', pages: ['/shop/dune-buggies/'], question: 'How much does a dune buggy cost?',
-    answer: `Dune buggies on our range cost from ${money(g.dune.min)} to ${money(g.dune.max)} including GST, with the price rising with engine size and features such as fuel injection. Delivery is a flat ${money(SHIP)} Australia-wide. They are sold for private land, beaches where permitted and recreation use, so check local rules for where you plan to ride.`,
+    answer: `Dune buggies on our range cost from ${money(g.dune.min)} to ${money(g.dune.max)} including GST, with the price rising with engine size and features such as fuel injection. Freight is priced at checkout from your postcode. They are sold for private land, beaches where permitted and recreation use, so check local rules for where you plan to ride.`,
     cta: { href: '/shop/dune-buggies/', label: 'Compare dune buggy prices' } },
   { id: 'second-hand', theme: 'Buying & prices', pages: ['/faq/', '/shop/used-golf-buggies/'], question: 'Where can I buy a second hand golf buggy or cart?',
-    answer: `Our used range covers second hand golf buggies and carts, from ${money(d.usedAll.min)} up to ${money(d.usedCart.max)}. Stock includes ex-demo buggies and ex-lease or ex-fleet E-Z-GO, Club Car and Yamaha carts, each checked before sale. Stock changes often, so message us on WhatsApp for what has just arrived, then we deliver Australia-wide for a flat ${money(SHIP)}.`,
+    answer: `Our used range covers second hand golf buggies and carts, from ${money(d.usedAll.min)} up to ${money(d.usedCart.max)}. Stock includes ex-demo buggies and ex-lease or ex-fleet E-Z-GO, Club Car and Yamaha carts, each checked before sale. Stock changes often, so message us on WhatsApp for what has just arrived, then we deliver Australia-wide, with freight priced at checkout.`,
     cta: { href: '/shop/used-golf-buggies/', label: 'See second hand golf buggies' } },
   { id: 'used-cart-price', theme: 'Buying & prices', pages: ['/shop/used-golf-buggies/', '/shop/luxury-golf-carts/'], question: 'How much does a used golf cart cost in Australia?',
-    answer: `Used golf carts on our range cost from ${money(d.usedCart.min)} to ${money(d.usedCart.max)}, depending on age, seats and battery type. Entry-level ex-lease 2-seat carts sit at the low end, while lithium ex-fleet and 4-seat carts cost more. Prices include GST, plus a flat ${money(SHIP)} delivery. Ask us for the latest used stock.`,
+    answer: `Used golf carts on our range cost from ${money(d.usedCart.min)} to ${money(d.usedCart.max)}, depending on age, seats and battery type. Entry-level ex-lease 2-seat carts sit at the low end, while lithium ex-fleet and 4-seat carts cost more. Prices include GST, and freight is added at checkout. Ask us for the latest used stock.`,
     cta: { href: '/shop/used-golf-buggies/', label: 'See used golf carts' } },
   { id: 'cheapest-cart', theme: 'Buying & prices', pages: ['/shop/luxury-golf-carts/'], question: 'What is the cheapest golf cart for sale in Australia?',
-    answer: `The lowest-priced golf cart in our range is a used ex-lease 2-seater from ${money(d.usedCart.min)}. The cheapest new ride-on cart starts at ${money(d.cart.min)}, and new 4 to 6 seat carts start at ${money(d.cart46.min)}. Compare price, seats and battery type before you choose. Delivery is a flat ${money(SHIP)} Australia-wide and prices include GST.`,
+    answer: `The lowest-priced golf cart in our range is a used ex-lease 2-seater from ${money(d.usedCart.min)}. The cheapest new ride-on cart starts at ${money(d.cart.min)}, and new 4 to 6 seat carts start at ${money(d.cart46.min)}. Compare price, seats and battery type before you choose. Prices include GST, and freight is priced at checkout.`,
     cta: { href: '/shop/luxury-golf-carts/', label: 'Compare golf carts for sale' } },
   { id: 'offroad-range', theme: 'Off-road buggies', pages: ['/faq/', '/shop/off-road-buggies/'], question: 'What off road buggies are for sale in Australia?',
-    answer: `We list ${g.off.n} off road buggies for sale across dune buggies, side by side buggies and farm buggies, from ${money(g.off.min)} to ${money(g.off.max)}. Dune buggies suit sand and tracks, side by sides seat more people, and farm buggies cover property work. Prices include GST, with flat ${money(SHIP)} delivery to every state.`,
+    answer: `We list ${g.off.n} off road buggies for sale across dune buggies, side by side buggies and farm buggies, from ${money(g.off.min)} to ${money(g.off.max)}. Dune buggies suit sand and tracks, side by sides seat more people, and farm buggies cover property work. Prices include GST, with freight to every state priced at checkout.`,
     cta: { href: '/shop/off-road-buggies/', label: 'See off road buggies' } },
   { id: 'buy-farm', theme: 'Off-road buggies', pages: ['/shop/farm-buggies/'], question: 'Where can I buy a farm buggy in Australia?',
-    answer: `We list ${g.farm.n} farm buggies for sale from ${money(g.farm.min)} to ${money(g.farm.max)}, in electric and petrol models for paddocks, tracks and property work. Delivery is a flat ${money(SHIP)} to farms in Queensland, NSW, Victoria and every other state. Each product page lists its specifications, or call 0480 811 308 to match one to your property.`,
+    answer: `We list ${g.farm.n} farm buggies for sale from ${money(g.farm.min)} to ${money(g.farm.max)}, in electric and petrol models for paddocks, tracks and property work. We deliver to farms in every state, with freight priced at checkout. Each product page lists its specifications, or call 0480 811 308 to match one to your property.`,
     cta: { href: '/shop/farm-buggies/', label: 'See farm buggies' } },
   { id: 'buy-ssv', theme: 'Off-road buggies', pages: ['/shop/side-by-side/'], question: 'Where can I buy a side by side buggy in Australia?',
-    answer: `We list ${g.ssv.n} side by side buggies from ${money(g.ssv.min)} to ${money(g.ssv.max)}, delivered Australia-wide for a flat ${money(SHIP)}, including to Queensland, NSW and Victoria. Side by sides are sold for farms, stations and recreation on private land. Each product page lists engine, drive and seating, or message us on WhatsApp to compare models.`,
+    answer: `We list ${g.ssv.n} side by side buggies from ${money(g.ssv.min)} to ${money(g.ssv.max)}, delivered Australia-wide with freight priced at checkout, including to Queensland, NSW and Victoria. Side by sides are sold for farms, stations and recreation on private land. Each product page lists engine, drive and seating, or message us on WhatsApp to compare models.`,
     cta: { href: '/shop/side-by-side/', label: 'See side by side buggies' } },
   { id: 'buy-trolley', theme: 'Buying & prices', pages: ['/shop/golf-trolleys/'], question: 'Where can I buy a golf trolley in Australia?',
-    answer: `You can buy golf trolleys online from The Buggy Shop: push golf buggies from ${money(d.push.min)} and electric walk-behind trolleys from ${money(d.walk.min)}. Delivery is a flat ${money(SHIP)} per order Australia-wide, and prices include GST. Compare folded size, weight and battery type on each product page before you buy.`,
+    answer: `You can buy golf trolleys online from The Buggy Shop: push golf buggies from ${money(d.push.min)} and electric walk-behind trolleys from ${money(d.walk.min)}. Freight is priced at checkout by postcode, and prices include GST. Compare folded size, weight and battery type on each product page before you buy.`,
     cta: { href: '/shop/golf-trolleys/', label: 'Buy a golf trolley' } },
   { id: 'buggy-types', theme: 'Buying & prices', pages: ['/buggies-for-sale/'], question: 'What types of buggy can I buy in Australia?',
     answer: `We sell golf buggies and carts, used and ex-demo buggies, dune buggies, side by side and farm buggies, and kids buggies. Golf buggies start at ${money(d.push.min)}, golf carts at ${money(d.cart.min)}, dune buggies at ${money(g.dune.min)} and kids buggies at ${money(g.kids.min)}. Choose by the job you need it for, then compare models.`,
     cta: { href: '/shop/', label: 'Browse all buggies' } },
   { id: 'cheap-buggy', theme: 'Buying & prices', pages: ['/buggies-for-sale/'], question: 'Where can I buy a cheap buggy in Australia?',
-    answer: `The lowest-priced buggy for sale here is a push golf buggy from ${money(d.push.min)}. To ride, a used ex-lease golf cart starts at ${money(d.usedCart.min)}, a dune buggy at ${money(g.dune.min)} and a kids buggy at ${money(g.kids.min)}. Prices include GST, plus a flat ${money(SHIP)} delivery per order.`,
+    answer: `The lowest-priced buggy for sale here is a push golf buggy from ${money(d.push.min)}. To ride, a used ex-lease golf cart starts at ${money(d.usedCart.min)}, a dune buggy at ${money(g.dune.min)} and a kids buggy at ${money(g.kids.min)}. Prices include GST, plus freight priced at checkout.`,
     cta: { href: '/shop/used-golf-buggies/', label: 'See used buggies for sale' } },
   { id: 'how-to-order-buggy', theme: 'Buying & prices', pages: ['/buggies-for-sale/'], question: 'How do I buy a buggy from The Buggy Shop?',
-    answer: `Choose your buggy, add it to the cart and check out. We email payment details with your order reference, and you pay by PayID, bank transfer or crypto. We then deliver Australia-wide by hydraulic tail-lift truck for a flat ${money(SHIP)}. Message us on WhatsApp first if you want to confirm stock or timing.`,
+    answer: `Choose your buggy, add it to the cart and check out. We email payment details with your order reference, and you pay by PayID, bank transfer or crypto. We then deliver Australia-wide with freight calculated at checkout. Message us on WhatsApp first if you want to confirm stock or timing.`,
     cta: { href: '/finance/', label: 'See payment options' } },
 ];
 

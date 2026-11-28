@@ -58,7 +58,6 @@ export function withHonestCopy(p) {
   const branded = p.brandName && !/^(various|generic)$/i.test(p.brandName);
   const by = branded && !p.name.toLowerCase().includes(p.brandName.toLowerCase()) ? ` from ${p.brandName}` : '';
   const vehicle = isVehicle(p);
-  const freight = money(SHOP.shippingFee);
 
   const sameAsName = p.name.toLowerCase().replace(/^(the|a|an)\s+/, '') === type;
   const facts = PRODUCT_FACTS[p.slug];
@@ -68,7 +67,7 @@ export function withHonestCopy(p) {
     : sameAsName
     ? `${purpose} ${money(p.price)} inc. GST, delivered Australia-wide.`
     : vehicle
-    ? `${p.name}: ${an(type)} ${type}${by}, delivered Australia-wide by tail-lift truck for a flat ${freight}.`
+    ? `${p.name}: ${an(type)} ${type}${by}, delivered Australia-wide, with freight priced by postcode.`
     : `${p.name}: ${an(type)} ${type}${by}, ${money(p.price)} inc. GST, delivered Australia-wide.`;
 
   const parts = [
@@ -77,10 +76,10 @@ export function withHonestCopy(p) {
     facts ? '' : purpose,
     `It is ${money(p.price)} including GST.`,
     vehicle
-      ? `Delivery is by hydraulic tail-lift truck to your property gate or clubhouse for a flat ${freight}, anywhere in Australia.`
+      ? `We deliver to your property gate or clubhouse anywhere in Australia. ${SHOP.freightSummary}`
       : BUNDLE.addonCategories.includes(p.category)
-        ? `Add it to a buggy or cart order and save ${BUNDLE.percent}% on parts and accessories. Freight for small items is confirmed on your order before you pay.`
-        : 'Freight is confirmed on your order before you pay.',
+        ? `Add it to a buggy or cart order and save ${BUNDLE.percent}% on parts and accessories. ${SHOP.freightSummary}`
+        : SHOP.freightSummary,
     isLithiumPack(p) ? 'Lithium battery packs carry our 5-year Australian replacement warranty.' : '',
     `Pay by PayID or bank transfer, or save ${SHOP.cryptoDiscount}% with Bitcoin or USDT.`,
     'Message us on WhatsApp for the manufacturer spec sheet, current stock and delivery timing before you order.',

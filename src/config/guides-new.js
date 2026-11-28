@@ -228,7 +228,7 @@ We sell side-by-sides and farm UTVs, not quad bikes. Side-by-sides in our range 
 
 ${table(['Model', 'Type', 'Price'], ssv.slice(0, 8).map((p) => [pl(p.slug), p.subcategory === 'farm-buggies' ? 'Farm UTV' : 'Side-by-side', $(p.price)]))}
 
-See every model in our [side by side buggies](/shop/side-by-side/) and [farm buggies](/shop/farm-buggies/) ranges. Prices include GST, and delivery is a flat ${$(F.ship)} by tail-lift truck.
+See every model in our [side by side buggies](/shop/side-by-side/) and [farm buggies](/shop/farm-buggies/) ranges. Prices include GST, and freight is calculated at checkout.
 
 ## What should you check before you buy?
 
@@ -282,7 +282,7 @@ Product Safety Australia describes side-by-sides as having at least two seats si
 - **Choose a side-by-side** if you need more seats, a steering wheel, a tray for tools or feed, or a machine for daily property work.
 - **Choose by use, not price:** a ${$(Math.min(...dune.map((p) => p.price)))} dune buggy and a ${$(Math.min(...ssv.map((p) => p.price)))} side-by-side are different tools.
 
-Both are sold for private land. Road rules are set by each state, so confirm with your road authority before driving either off your property. Delivery is a flat ${$(F.ship)} by tail-lift truck.
+Both are sold for private land. Road rules are set by each state, so confirm with your road authority before driving either off your property. Freight is calculated at checkout from your delivery postcode and what you order.
 
 ## Related guides
 
@@ -363,7 +363,7 @@ See the full [GPS and follow-me range](/shop/gps-follow-buggies/).
 - **Choose follow-me** if you want your hands free and are happy to pay more for automatic tracking.
 - **Check the basics either way:** battery size, braking on slopes and folded size. Every model listed here uses a lithium battery, and lithium packs carry our 5-year Australian replacement warranty.
 
-Prices include GST and delivery is a flat ${$(F.ship)} by tail-lift truck. Pay by PayID or bank transfer, or take 10% off with Bitcoin or USDT.
+Prices include GST and freight is calculated at checkout. Pay by PayID or bank transfer, or take 10% off with Bitcoin or USDT.
 
 ## Related guides
 
@@ -385,7 +385,7 @@ ${table(['', 'Golf buggy', 'Golf cart'], [
   ['Price from', `${$(F.push.min)} push, ${$(F.walk.min)} electric`, `${$(F.cart.min)} new, ${$(F.usedCart.min)} used`],
   ['Top speed', 'Walking pace', `${F.speed.min} to ${F.speed.max} km/h on the carts that list it`],
   ['Range on a charge', 'Battery sized for 18 or 36 holes', `${F.range.min} to ${F.range.max} km on the carts that list it`],
-  ['Delivery', `Flat ${$(F.ship)} by tail-lift truck`, `Flat ${$(F.ship)} by tail-lift truck`],
+  ['Delivery', 'Priced at checkout by postcode', 'Priced at checkout by postcode'],
 ])}
 
 ## When does a golf buggy make sense?

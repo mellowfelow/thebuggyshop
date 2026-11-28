@@ -94,7 +94,7 @@ Compare new and used in our [golf cart range](/shop/luxury-golf-carts/).
 4. **Skip features you will not use.** A walk-behind buggy from ${$(F.walk.min)} does the same carrying as a remote-control model.
 5. **Spread the cost.** Pay in 4 splits the price into four equal payments at 0% interest. It does not lower the price, but it eases cash flow. See our [finance options](/finance/).
 
-Delivery is a flat ${$(F.ship)} Australia-wide by hydraulic tail-lift truck, so factor that into any comparison with a shop that quotes freight separately.
+Our freight is added at checkout from your postcode, so include it when you compare with another shop.
 
 ## What to avoid with very cheap buggies
 
@@ -289,7 +289,7 @@ ${table(['Cart type', 'Price range', 'Where to look'], [
   ['Used and ex-fleet', `${$(F.usedCart.min)} to ${$(F.usedCart.max)}`, '[Used golf carts](/shop/used-golf-buggies/)'],
 ])}
 
-Prices include GST, and delivery is a flat ${$(F.ship)} Australia-wide.
+Prices include GST, and freight is calculated at checkout.
 
 ### What the cheapest new carts look like
 
@@ -456,7 +456,7 @@ Rules depend on where you drive. On public roads you need a licence and a regist
 - **Charging:** an electric buggy or cart plugs into a normal power outlet, so there is no fuel to buy.
 - **Battery:** lithium lasts longer than lead-acid, and new lithium buggies from us carry a 5-year LiFePO4 battery guarantee. Replacement options are in our [battery range](/shop/batteries/).
 - **Servicing and spares:** wheels, chargers and accessories are in our [parts](/shop/parts/) and [accessories](/shop/accessories/) ranges, and accessories are 5% off when your order includes a buggy or cart.
-- **Delivery:** a flat ${$(F.ship)} Australia-wide by tail-lift truck.
+- **Delivery:** calculated at checkout from your postcode.
 
 ## Looking after an electric buggy
 
@@ -506,7 +506,7 @@ If you need a vehicle for a farm, property or sand, look at our [off-road buggie
 
 ## Delivery and payment
 
-Every order ships by hydraulic tail-lift truck for a flat ${$(F.ship)} Australia-wide. You can pay by bank transfer, PayID, or in four payments at 0% interest, and crypto payments take 10% off. Accessories and parts are 5% off when your order includes a buggy or cart.
+Freight is calculated at checkout from your delivery postcode and what you order. You can pay by bank transfer, PayID, or in four payments at 0% interest, and crypto payments take 10% off. Accessories and parts are 5% off when your order includes a buggy or cart.
 
 ## What to check before you pay
 

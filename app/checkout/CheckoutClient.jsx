@@ -26,6 +26,7 @@ import { waOrderLink } from '@/lib/whatsapp';
 import { generateOrderRef, money } from '@/lib/order';
 import { computeTotals } from '@/lib/bundle';
 import { buildPayment, monthEndDates as getMonthEndDates, splitInFour } from '@/lib/payment';
+import { zoneFor, likelyState, statesForPostcode } from '@/lib/freight';
 import { BundleNote } from '@/src/components/BundleOffer';
 import Image from 'next/image';
 
@@ -70,8 +71,17 @@ export default function CheckoutClient() {
   const isCrypto = selectedPayment === 'crypto';
   const isPayIn4 = paymentPlan === 'pay-in-4';
   // one shared calculation (lib/bundle.js): bundle discount, then crypto rebate, then freight. The server repeats it.
-  const totals = computeTotals(cart, { isCrypto });
-  const { subtotal, bundleDiscount, cryptoDiscount: cryptoDiscountAmount, shipping: shippingFee, total } = totals;
+  const totals = computeTotals(cart, { isCrypto, postcode: customerPostcode });
+  const { subtotal, bundleDiscount, cryptoDiscount: cryptoDiscountAmount, shipping: freightCharge, freight, total } = totals;
+
+  // Typing a postcode also picks the matching state, so the two cannot disagree by accident.
+  const handlePostcode = (value) => {
+    const postcode = value.replace(/\D/g, '').slice(0, 4);
+    setCustomerPostcode(postcode);
+    if (postcode.length === 4 && zoneFor(postcode) && !statesForPostcode(postcode).includes(customerState)) {
+      setCustomerState(likelyState(postcode));
+    }
+  };
 
   // Shown on the "crypto" option before it is selected, so it must be worked out separately.
   const cryptoSaving = computeTotals(cart, { isCrypto: true }).cryptoDiscount;
@@ -101,8 +111,21 @@ export default function CheckoutClient() {
       return;
     }
 
-    if (customerPostcode.trim() && !/^\d{4}$/.test(customerPostcode.trim())) {
-      setErrorMsg('Please enter a 4-digit postcode, or leave it blank.');
+    if (!/^\d{4}$/.test(customerPostcode.trim())) {
+      setErrorMsg('Please enter your 4-digit delivery postcode so freight can be calculated.');
+      return;
+    }
+    if (!zoneFor(customerPostcode)) {
+      setErrorMsg(`We cannot calculate freight for that postcode online. Please check it, or call us on ${CONTACT.phoneDisplay}.`);
+      return;
+    }
+    if (!statesForPostcode(customerPostcode.trim()).includes(customerState)) {
+      setErrorMsg('That postcode does not match the state selected. Please check both.');
+      return;
+    }
+    if (cart.length > 0 && !freight.ok) {
+      syncCart().catch(() => {});
+      setErrorMsg('Your cart was being refreshed. Please check the total and try again.');
       return;
     }
 
@@ -119,7 +142,8 @@ export default function CheckoutClient() {
       orderRef,
       items: cart,
       subtotal,
-      shipping: shippingFee,
+      shipping: freightCharge,
+      freight,
       discount: cryptoDiscountAmount,
       bundleDiscount,
       total,
@@ -330,16 +354,25 @@ export default function CheckoutClient() {
 
               <div>
                 <label htmlFor="co-postcode" className="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1.5">
-                  Postcode
+                  Delivery Postcode <span className="text-rose-500">*</span>
                 </label>
                 <input
                   type="text"
                   value={customerPostcode}
                   id="co-postcode" name="postcode" autoComplete="postal-code" inputMode="numeric" maxLength={4}
-                  onChange={(e) => setCustomerPostcode(e.target.value)}
+                  onChange={(e) => handlePostcode(e.target.value)}
+                  required
+                  aria-describedby="co-postcode-help"
                   placeholder="e.g. 4214"
                   className="w-full px-4 py-3 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-[#C5A880] focus:border-transparent bg-slate-50/50"
                 />
+                <span id="co-postcode-help" role="status" className="text-[11px] mt-1 block text-slate-600">
+                  {freight.ok
+                    ? `Freight to ${freight.zoneName}: $${freight.total.toLocaleString('en-AU')} AUD`
+                    : customerPostcode.length === 4 && !zoneFor(customerPostcode)
+                      ? `We cannot price that postcode online. Please check it or call ${CONTACT.phoneDisplay}.`
+                      : 'Freight is calculated from this postcode.'}
+                </span>
               </div>
 
               <div className="sm:col-span-2">
@@ -482,6 +515,12 @@ export default function CheckoutClient() {
                   </p>
                 </div>
               </div>
+
+              {!freight.ok && (
+                <p className="rounded-lg border border-amber-300 bg-amber-50 px-3 py-2 text-xs text-amber-900">
+                  Enter your delivery postcode above to add freight to these amounts.
+                </p>
+              )}
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 {/* Schedule Option A: Pay in Full */}
@@ -783,12 +822,23 @@ export default function CheckoutClient() {
               <div className="flex justify-between text-slate-600">
                 <span className="flex items-center gap-1">
                   <Truck className="w-3.5 h-3.5 text-[#C5A880]" />
-                  <span>Tail-Lift Freight:</span>
+                  <span>Freight:</span>
                 </span>
-                <span className="font-bold text-emerald-700">
-                  {shippingFee === 0 ? 'FREE Freight' : `$${shippingFee.toLocaleString('en-AU')} AUD`}
+                <span className="font-bold text-slate-900">
+                  {freight.ok ? `$${freightCharge.toLocaleString('en-AU')} AUD` : 'Enter postcode'}
                 </span>
               </div>
+
+              {freight.ok && (
+                <ul className="space-y-1 pl-5 text-[11px] text-slate-500">
+                  {freight.lines.map((l) => (
+                    <li key={l.label} className="flex justify-between gap-3">
+                      <span>{l.label} to {freight.zoneName}</span>
+                      <span className="shrink-0">${l.amount.toLocaleString('en-AU')}</span>
+                    </li>
+                  ))}
+                </ul>
+              )}
 
               {isCrypto && (
                 <div className="flex justify-between text-[#C5A880] font-bold">
@@ -798,7 +848,7 @@ export default function CheckoutClient() {
               )}
 
               <div className="flex justify-between text-base font-black text-slate-950 pt-3 border-t border-slate-200 font-serif">
-                <span>Total Driveaway:</span>
+                <span>{freight.ok ? 'Total delivered:' : 'Total before freight:'}</span>
                 <span className="text-[#C5A880]">${total.toLocaleString('en-AU')} AUD</span>
               </div>
               <span className="text-[10px] text-slate-400 block text-right">Includes 10% Australian GST</span>

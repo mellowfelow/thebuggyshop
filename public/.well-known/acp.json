@@ -28,7 +28,7 @@
     ],
     "currency": "AUD",
     "minimum_order_usd": 0,
-    "flat_shipping_fee_aud": 495,
+    "shipping": "Freight is calculated at checkout from your delivery postcode and what you order.",
     "crypto_discount_percent": 10
   },
   "contact": {

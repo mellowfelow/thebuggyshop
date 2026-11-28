@@ -4,16 +4,21 @@ import FaqSection from '@/src/components/FaqSection';
 import { faqsForPage } from '@/src/config/faq';
 import { SITE, SHOP, CONTACT } from '@/src/config/site';
 import { seoTitle, seoDesc } from '@/lib/seo';
+import { FACTS } from '@/src/config/faq';
+import { PRODUCTS } from '@/src/config/products';
+
+const putter = PRODUCTS.find((p) => p.slug === 'golf-putter');
+const money = (n) => `$${n.toLocaleString('en-AU')}`;
+const CITIES = [['Brisbane', '4000'], ['Sydney', '2000'], ['Melbourne', '3000'], ['Adelaide', '5000'], ['Perth', '6000'], ['Hobart', '7000']];
 
 export const metadata = pageMeta({
   path: '/shipping/',
   title: 'Shipping & Delivery Australia',
-  description: 'Nationwide hydraulic tail-lift delivery for golf buggies and carts from The Buggy Shop. Flat-rate freight to your property gate or clubhouse across Australia.',
+  description: 'Australia-wide delivery for golf buggies and carts from The Buggy Shop. See how freight is calculated at checkout from your postcode and what you order.',
 });
 
-// NOTE: draft built only from facts already published on the site (flat freight fee, tail-lift
-// carriers, pre-delivery inspection). The business owner must confirm transit times and any
-// remote-area surcharges before this page is relied on.
+// NOTE: freight figures on this page come from the checkout calculator (src/config/freight.js). The business
+// owner must confirm transit times before this page is relied on.
 export default function ShippingPage() {
   return (
     <>
@@ -24,10 +29,11 @@ export default function ShippingPage() {
       updated="October 2026"
       sections={[
         {
-          heading: 'Flat-rate nationwide freight',
+          heading: 'How freight is calculated',
           body: [
-            `Vehicles are delivered Australia-wide by specialist carriers using hydraulic tail-lift trucks for a flat rate of $${SHOP.shippingFee.toLocaleString('en-AU')} inc. GST. The driver unloads to your driveway, property gate, regional depot or clubhouse pro-shop.`,
-            'Smaller items such as parts, batteries and accessories are shipped separately and the freight cost for them is confirmed on your order before payment.',
+            `Orders are dispatched from Brisbane. ${SHOP.freightSummary} Small items travel by parcel, battery sets and crated kids buggies by pallet, and carts, side-by-sides and dune buggies by vehicle transport. The freight shown at checkout is added to your order total.`,
+            `Examples for one ride-on golf cart: ${CITIES.map(([city, pc]) => `${city} ${FACTS.cartTo(pc)}`).join(', ')}. A golf putter on its own is ${money(FACTS.freightFor(putter, '4000'))} to Brisbane. Regional and remote postcodes can cost more.`,
+            `Norfolk Island, Christmas Island, the Cocos Islands and any postcode the checkout cannot price need a call to ${CONTACT.phoneDisplay} before ordering.`,
           ],
         },
         {

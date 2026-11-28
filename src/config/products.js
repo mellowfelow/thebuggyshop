@@ -5,6 +5,7 @@
 
 import { withHonestCopy } from './product-copy.js';
 import { productSku } from './sku.js';
+import { shippingClassFor } from './freight.js';
 
 const RAW_PRODUCTS = [
   // ==========================================
@@ -4680,7 +4681,7 @@ const RAW_PRODUCTS = [
 
 // Records imported without supplier copy get an honest generated description (see product-copy.js).
 // categoryPath was an internal path that is not a real URL (/electric-golf-buggies/ 404s); it leaked into the public API and Google crawled it.
-export const PRODUCTS = RAW_PRODUCTS.map(({ categoryPath, ...p }) => withHonestCopy({ ...p, sku: p.sku || productSku(p.slug) }));
+export const PRODUCTS = RAW_PRODUCTS.map(({ categoryPath, ...p }) => withHonestCopy({ ...p, sku: p.sku || productSku(p.slug), shipping: p.shipping || shippingClassFor(p) }));
 
 export function getProductBySlug(slug) {
   return PRODUCTS.find((p) => p.slug === slug);

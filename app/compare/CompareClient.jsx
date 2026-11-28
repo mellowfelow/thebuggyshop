@@ -205,7 +205,7 @@ export default function CompareClient({ allProducts = [] }) {
           label: 'Lithium battery warranty',
           render: (p) => (hasLithiumWarranty(p) ? <span className="font-bold text-slate-900">{LITHIUM_WARRANTY_LABEL}</span> : 'Not a lithium pack')
         },
-        { label: 'Delivery', render: (p) => 'Flat-rate tail-lift delivery Australia-wide' }
+        { label: 'Delivery', render: (p) => 'Australia-wide, freight priced by postcode' }
       ]
     }
   ];

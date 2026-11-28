@@ -20,7 +20,7 @@ ${table(['Type', 'From', 'To'], [
   ['Used and ex-lease golf cart', $(F.usedCart.min), $(F.usedCart.max)],
 ])}
 
-Prices include GST and come from the live shop, so they are the numbers you will pay. Delivery is a flat ${$(F.ship)} Australia-wide by tail-lift truck.
+Prices include GST and come from the live shop, so they are the numbers you will pay. Freight is calculated at checkout from your delivery postcode and what you order.
 
 ## Which buggy suits how you play?
 

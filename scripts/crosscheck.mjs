@@ -118,6 +118,22 @@ const { BRANDS } = await imp('src/config/brands.js');
   skus.every((s) => typeof s === 'string' && s && s.length <= 50) && new Set(skus).size === skus.length ? pass('B21c', 'every product has a unique SKU (50 characters or fewer)') : fail('B21c', 'missing, duplicate or over-long SKU');
 }
 
+// ---------------------------------------------------------------- B22 freight is calculated, never a flat fee
+{
+  const { calculateFreight, zoneFor } = await imp('lib/freight.js');
+  const { POSTCODE_ZONES } = await imp('src/config/freight.js');
+  const postcodes = POSTCODE_ZONES.map(([a]) => String(a).padStart(4, '0')).filter((pc) => zoneFor(pc));
+  const unpriced = PRODUCTS.filter((p) => postcodes.some((pc) => { const f = calculateFreight([{ quantity: 1, shipping: p.shipping }], pc); return !(f.ok && Number.isInteger(f.total) && f.total > 0); }));
+  unpriced.length ? fail('B22a', `freight cannot be calculated for: ${unpriced.slice(0, 5).map((p) => p.slug).join(', ')}`) : pass('B22a', `every product has a freight price for all ${postcodes.length} postcode ranges`);
+  const sorted = [...POSTCODE_ZONES].sort((a, b) => a[0] - b[0]);
+  sorted.every((r, i) => !i || r[0] > sorted[i - 1][1]) ? pass('B22b', 'postcode zone ranges do not overlap') : fail('B22b', 'postcode zone ranges overlap');
+  const api = read('app/api/contact/route.js');
+  /computeTotals\(cleanItems, \{[^}]*postcode: buyer\.postcode/.test(api) ? pass('B22c', 'order API calculates freight from the postcode') : fail('B22c', 'order API must calculate freight from the postcode');
+  const flat = [...codeFiles.filter((f) => !f.startsWith('scripts')), 'public/llms.txt', 'public/.well-known/acp.json', 'public/.well-known/mcp/server-card.json']
+    .filter((f) => /\$495\b|shippingFee|flat[- ]rate (freight|delivery|tail|hydraulic|nationwide)|(delivery|freight) is a flat|for a flat \$/i.test(read(f)));
+  flat.length ? fail('B22d', `old flat-freight wording in: ${flat.slice(0, 6).join(', ')}`) : pass('B22d', 'no flat-freight wording left');
+}
+
 // ---------------------------------------------------------------- B7 taxonomy + product integrity
 {
   const roots = CATEGORY_TREE.filter((c) => !c.parent && c.id !== 'brands');
@@ -250,7 +266,7 @@ const { BRANDS } = await imp('src/config/brands.js');
   const { PRODUCTS } = await imp('src/config/products.js');
   const { BUNDLE, SHOP } = await imp('src/config/site.js');
   const pick = (pred) => PRODUCTS.find(pred);
-  const line = (p, q = 1) => ({ slug: p.slug, price: p.price, quantity: q, category: p.category, subcategory: p.subcategory });
+  const line = (p, q = 1) => ({ slug: p.slug, price: p.price, quantity: q, category: p.category, subcategory: p.subcategory, shipping: p.shipping });
   const cart = pick((p) => p.category === 'luxury-golf-carts');
   const acc = pick((p) => p.category === 'accessories');
   const part = pick((p) => p.category === 'parts');
@@ -265,7 +281,7 @@ const { BRANDS } = await imp('src/config/brands.js');
   checks.push(['no discount for accessories alone', computeTotals([line(acc), line(part)]).bundleDiscount === 0]);
   checks.push(['batteries are not discounted', computeTotals([line(cart), line(batt)]).bundleDiscount === 0]);
   checks.push(['a conversion kit does not unlock the discount', computeTotals([line(kit), line(acc)]).bundleDiscount === 0]);
-  const both = computeTotals([line(cart), line(acc)], { isCrypto: true });
+  const both = computeTotals([line(cart), line(acc)], { isCrypto: true, postcode: '2000' });
   checks.push(['crypto rebate applies after the bundle discount', both.cryptoDiscount === Math.round((both.subtotal - both.bundleDiscount) * (SHOP.cryptoDiscount / 100))]);
   checks.push(['total = subtotal - discounts + freight', both.total === both.subtotal - both.bundleDiscount - both.cryptoDiscount + both.shipping]);
   checks.push(['offer state: buggy or cart only', computeTotals([line(cart)]).state === 'offer']);

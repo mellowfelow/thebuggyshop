@@ -4,6 +4,7 @@ import React from 'react';
 import Link from 'next/link';
 import { notFound, permanentRedirect } from 'next/navigation';
 import { SITE, CONTACT, SHOP, BUNDLE } from '@/src/config/core';
+import { highestFreight } from '@/lib/freight';
 import { modifiedDate } from '@/lib/pageMeta';
 import { getCategoryBySlug } from '@/src/config/categories';
 import { PRODUCTS, getProductBySlug } from '@/src/config/products';
@@ -99,7 +100,7 @@ export default async function ProductPage({ params }) {
           "price": product.price,
           "priceValidUntil": `${new Date().getFullYear() + 1}-12-31`,
           ...(modifiedDate(`/shop/${product.category}/${product.slug}/`) ? { "validFrom": modifiedDate(`/shop/${product.category}/${product.slug}/`) } : {}),
-          ...(isVehicleProduct ? { "shippingDetails": { "@type": "OfferShippingDetails", "shippingRate": { "@type": "MonetaryAmount", "value": SHOP.shippingFee, "currency": SITE.currency }, "shippingDestination": { "@type": "DefinedRegion", "addressCountry": "AU" } } } : {}),
+          ...(isVehicleProduct ? { "shippingDetails": { "@type": "OfferShippingDetails", "shippingRate": { "@type": "MonetaryAmount", "maxValue": highestFreight(product), "currency": SITE.currency }, "shippingDestination": { "@type": "DefinedRegion", "addressCountry": "AU" } } } : {}),
           "hasMerchantReturnPolicy": { "@type": "MerchantReturnPolicy", "applicableCountry": "AU", "returnPolicyCategory": "https://schema.org/MerchantReturnUnspecified", "url": `https://${SITE.domain}/returns/` },
           "availability": "https://schema.org/InStock",
           "itemCondition": product.condition === 'Used' || product.condition === 'Ex-Demo' ? "https://schema.org/UsedCondition" : "https://schema.org/NewCondition",

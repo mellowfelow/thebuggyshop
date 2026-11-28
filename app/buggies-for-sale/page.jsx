@@ -15,12 +15,11 @@ import { relatedFor } from '@/src/config/related';
 import { faqsForPage } from '@/src/config/faq';
 
 const money = (n) => '$' + Math.round(n).toLocaleString('en-AU');
-const ship = money(SHOP.shippingFee);
 
 export const metadata = pageMeta({
   path: '/buggies-for-sale/',
   title: 'Buggies for Sale Australia | Golf, Off Road & Kids',
-  description: `Buggies for sale in Australia: golf buggies, golf carts, dune, side by side, farm and kids buggies. New and used, GST included, flat ${ship} delivery.`,
+  description: `Buggies for sale in Australia: golf buggies, golf carts, dune, side by side, farm and kids buggies. New and used, GST included, Australia-wide delivery.`,
 });
 
 // Each range a buyer might mean by "buggy", in the order people search for them.
@@ -66,7 +65,7 @@ export default function BuggiesForSalePage() {
             Buggies for Sale in Australia: Golf, Off Road &amp; Kids
           </h1>
           <p className="text-sm sm:text-base text-[#4A5D53] leading-relaxed">
-            A buggy is a small, light vehicle built for one job, whether that is carrying your clubs round a course, working a farm or running the dunes. We have buggies for sale in {rows.length} ranges, from {money(Math.min(...rows.map((r) => r.min)))}, with GST included and a flat {ship} delivery to every state.
+            A buggy is a small, light vehicle built for one job, whether that is carrying your clubs round a course, working a farm or running the dunes. We have buggies for sale in {rows.length} ranges, from {money(Math.min(...rows.map((r) => r.min)))}, with GST included and delivery to every state, priced at checkout.
           </p>
         </div>
       </div>
@@ -95,7 +94,7 @@ export default function BuggiesForSalePage() {
           <li><strong>Pick the job first.</strong> Golf buggies and carts are for the course, farm and side by side buggies are for property work, and dune and kids buggies are for recreation.</li>
           <li><strong>Compare new against used.</strong> A used or second hand buggy is the cheaper way in, and each used product page shows the matching new model where we list one.</li>
           <li><strong>Check where you will use it.</strong> Off road buggies are sold for private land. For road use read our <Link href="/blog/golf-cart-registration-qld-guide/" className="text-[#7A5C22] underline">Queensland</Link>, <Link href="/blog/golf-cart-registration-nsw-guide/" className="text-[#7A5C22] underline">NSW</Link> and <Link href="/blog/golf-cart-registration-victoria-guide/" className="text-[#7A5C22] underline">Victoria</Link> registration guides first.</li>
-          <li><strong>Add up the full cost.</strong> Prices include GST, delivery is a flat {ship} per order, and accessories are 5% off when your order includes a buggy or cart.</li>
+          <li><strong>Add up the full cost.</strong> Prices include GST, freight is calculated at checkout from your postcode, and accessories are 5% off when your order includes a buggy or cart.</li>
         </ul>
         <p className="text-sm sm:text-base text-[#4A5D53] leading-relaxed">
           Want to see everything at once? Browse <Link href="/shop/" className="text-[#7A5C22] underline">all golf buggies for sale</Link>, or look for buggies for sale near you by <Link href="/golf-buggies/" className="text-[#7A5C22] underline">choosing your city</Link>.

@@ -181,7 +181,7 @@ export default function AdminOrderDetailPage({ params }) {
               </div>
               {order.shipping > 0 && (
                 <div className="flex justify-between">
-                  <span>Nationwide Hydraulic Tail-Lift Delivery:</span>
+                  <span>Freight{order.freight?.zoneName ? ` to ${order.freight.zoneName} ${order.freight.postcode} (${order.freight.lines.map((l) => `${l.label}: ${money(l.amount)}`).join('; ')})` : ''}:</span>
                   <span>{money(order.shipping)}</span>
                 </div>
               )}

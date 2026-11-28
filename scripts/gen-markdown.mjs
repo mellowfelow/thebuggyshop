@@ -28,7 +28,7 @@ const plain = (s) => String(s ?? '').replace(/\s+/g, ' ').trim();
 const qa = (list) => list.map((f) => `### ${f.question}\n\n${plain(f.answer)}\n\n[${f.cta.label}](${abs(f.cta.href)})`).join('\n\n');
 const prodLine = (p) => `- [${p.name}](${abs(`/shop/${p.category}/${p.slug}/`)}): $${Math.round(p.price).toLocaleString('en-AU')} AUD${p.condition && p.condition !== 'New' ? ` (${p.condition})` : ''}`;
 const specLines = (p) => Object.entries(p.specs || {}).filter(([k, v]) => !['power', 'brand', 'condition', 'category'].includes(k) || (k === 'power' && v !== 'Manual / Accessory')).map(([k, v]) => `- ${k.replace(/([A-Z])/g, ' $1').replace(/^./, (c) => c.toUpperCase())}: ${plain(v)}`);
-const footer = `\n---\nThe Buggy Shop, Queensland, Australia. Phone/WhatsApp ${CONTACT.phoneDisplay}. All prices in AUD and include GST. Flat-rate delivery ${money(FACTS.ship)} Australia-wide by hydraulic tail-lift truck.`;
+const footer = `\n---\nThe Buggy Shop, Queensland, Australia. Phone/WhatsApp ${CONTACT.phoneDisplay}. All prices in AUD and include GST. Delivery Australia-wide from Brisbane: freight is calculated at checkout from the delivery postcode and what you order.`;
 let count = 0;
 const put = (u, md) => { write(u, md + footer); count++; };
 

@@ -244,9 +244,9 @@ export async function POST(request) {
           pricesIncludeGst: true,
           minimumOrder: SHOP.minOrder,
           shipping: {
-            flatFee: SHOP.shippingFee,
-            freeThreshold: SHOP.freeShippingThreshold,
-            method: 'Australia-wide hydraulic tail-lift direct freight to course or property',
+            calculation: SHOP.freightSummary,
+            dispatchedFrom: 'Brisbane QLD 4000',
+            method: 'Parcel, pallet or vehicle transport, depending on what is ordered',
           },
           cryptoDiscount: {
             percentage: SHOP.cryptoDiscount,

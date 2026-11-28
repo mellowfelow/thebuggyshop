@@ -23,7 +23,7 @@ export default function CartDrawer({ isOpen, onClose, cart, updateQuantity, remo
   if (!isOpen) return null;
 
   const totals = computeTotals(cart);
-  const { subtotal, shipping: shippingFee, total, bundleDiscount } = totals;
+  const { subtotal, total, bundleDiscount } = totals;
   const totalCount = cart.reduce((sum, item) => sum + item.quantity, 0);
 
   const goToCheckout = () => {
@@ -189,15 +189,13 @@ export default function CartDrawer({ isOpen, onClose, cart, updateQuantity, remo
                 <div className="flex items-center justify-between text-slate-600">
                   <span className="flex items-center gap-1.5">
                     <Truck className="w-3.5 h-3.5 text-[#C5A880]" />
-                    <span>Tail-Lift Freight:</span>
+                    <span>Freight (by postcode):</span>
                   </span>
-                  <span className="font-bold text-emerald-700">
-                    {shippingFee === 0 ? 'FREE Freight' : `$${shippingFee.toLocaleString('en-AU')} AUD`}
-                  </span>
+                  <span className="font-bold text-slate-900">Calculated at checkout</span>
                 </div>
 
                 <div className="flex items-center justify-between text-base font-black text-slate-950 pt-2 border-t border-slate-200 font-serif">
-                  <span>Estimated Total:</span>
+                  <span>Total before freight:</span>
                   <span className="text-[#C5A880]">${total.toLocaleString('en-AU')} AUD</span>
                 </div>
               </div>

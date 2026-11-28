@@ -54,14 +54,13 @@ export default function ProductDetailClient({ product, relatedProducts, brandHre
   const isVehicle = BUNDLE.vehicleCategories.includes(product.category) && !BUNDLE.vehicleExcludedSubcategories.includes(product.subcategory);
   const isLithium = hasLithiumWarranty(product);
   const isRideOnCart = product.category === 'luxury-golf-carts';
-  const freight = `$${SHOP.shippingFee.toLocaleString('en-AU')}`;
   const trustCards = [
     isLithium
       ? { Icon: ShieldCheck, title: '5-Year Lithium Battery Warranty', text: 'Australian replacement cover' }
       : { Icon: ShieldCheck, title: 'GST Included', text: 'Tax invoice with every order' },
     isVehicle
-      ? { Icon: Truck, title: 'Tail-Lift Delivery', text: `Flat ${freight} Australia-wide` }
-      : { Icon: Truck, title: 'Australia-Wide Delivery', text: 'Freight confirmed before you pay' },
+      ? { Icon: Truck, title: 'Tail-Lift Delivery', text: 'Freight priced by postcode' }
+      : { Icon: Truck, title: 'Australia-Wide Delivery', text: 'Freight priced at checkout' },
     isRideOnCart
       ? { Icon: FileCheck2, title: 'Road Registration Help', text: 'Conditional rego: QLD, NSW, VIC' }
       : { Icon: FileCheck2, title: 'Secure Payment', text: 'PayID, bank transfer or crypto' },

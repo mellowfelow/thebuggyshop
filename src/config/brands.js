@@ -403,7 +403,7 @@ export const BRANDS = [
     h1: 'Cougar Golf Carts Australia',
     pageTitle: 'Cougar Golf Carts Australia | 2-Seater Electric',
     metaDescription: 'Cougar 2-seater electric golf cart for sale in Australia. Delivered Australia-wide by hydraulic tail-lift truck with local sales support from The Buggy Shop.',
-    introCopy: 'Cougar electric golf carts suit private estates, clubs and farms. The Cougar 2-Seater is available from The Buggy Shop with flat-rate tail-lift delivery to your property.',
+    introCopy: 'Cougar electric golf carts suit private estates, clubs and farms. The Cougar 2-Seater is available from The Buggy Shop with delivery to your property priced at checkout.',
     popularModels: ['Cougar 2-Seater Electric Golf Cart'],
   },
   {

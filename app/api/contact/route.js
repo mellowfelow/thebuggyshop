@@ -13,6 +13,7 @@ import { CONTACT, FORMS, SITE } from '@/src/config/site';
 import { PRODUCTS } from '@/src/config/products';
 import { computeTotals } from '@/lib/bundle';
 import { buildPayment } from '@/lib/payment';
+import { zoneFor, statesForPostcode } from '@/lib/freight';
 
 const PRODUCT_BY_SLUG = new Map(PRODUCTS.map((p) => [p.slug, p]));
 
@@ -96,8 +97,11 @@ export async function POST(request) {
       if (buyer.phone.replace(/\D/g, '').length < 8 || !buyer.address) {
         return NextResponse.json({ success: false, message: 'A contact phone number and street delivery address are required.' }, { status: 400 });
       }
-      if (!AU_STATES.has(buyer.state) || (buyer.postcode && !/^\d{4}$/.test(buyer.postcode))) {
-        return NextResponse.json({ success: false, message: 'Please check your state and 4-digit postcode.' }, { status: 400 });
+      if (!AU_STATES.has(buyer.state) || !/^\d{4}$/.test(buyer.postcode) || !statesForPostcode(buyer.postcode).includes(buyer.state)) {
+        return NextResponse.json({ success: false, message: 'Please check your state and 4-digit postcode: freight is calculated from them.' }, { status: 400 });
+      }
+      if (!zoneFor(buyer.postcode)) {
+        return NextResponse.json({ success: false, message: `We cannot calculate freight for that postcode online. Please call us on ${CONTACT.phoneDisplay}.` }, { status: 400 });
       }
 
       // Never trust prices or totals from the browser: rebuild every line from our catalogue and
@@ -109,10 +113,14 @@ export async function POST(request) {
           return NextResponse.json({ success: false, message: 'An item in your cart is no longer available. Please refresh your cart and try again.' }, { status: 400 });
         }
         const quantity = Math.min(99, Math.max(1, Math.floor(Number(raw?.quantity)) || 1));
-        cleanItems.push({ slug: p.slug, sku: p.sku, name: p.name, price: p.price, category: p.category, subcategory: p.subcategory, image: p.images?.[0] || '', quantity });
+        cleanItems.push({ slug: p.slug, sku: p.sku, name: p.name, price: p.price, category: p.category, subcategory: p.subcategory, shipping: p.shipping, image: p.images?.[0] || '', quantity });
       }
       const rail = String(body.paymentRail || '');
-      const totals = computeTotals(cleanItems, { isCrypto: rail === 'crypto' });
+      // Freight is worked out here from the catalogue and the postcode, never taken from the browser.
+      const totals = computeTotals(cleanItems, { isCrypto: rail === 'crypto', postcode: buyer.postcode });
+      if (!totals.freight.ok) {
+        return NextResponse.json({ success: false, message: `We could not calculate freight for this order. Please call us on ${CONTACT.phoneDisplay}.` }, { status: 400 });
+      }
       const payment = buildPayment({ rail, plan: body.paymentSchedule, total: totals.total });
 
       const orderRecord = {
@@ -124,6 +132,7 @@ export async function POST(request) {
         bundleDiscount: totals.bundleDiscount, // 5% off accessories and parts when the order has a buggy or cart
         discount: totals.cryptoDiscount, // crypto rebate (kept under the original field name)
         shipping: totals.shipping,
+        freight: totals.freight, // zone and per-service lines, for the shop and the emails
         total: totals.total,
         ...payment, // paymentMethod label, paymentMethodId, rail, schedule and Pay in 4 splits
         channel,

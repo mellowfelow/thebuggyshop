@@ -37,12 +37,12 @@ A higher kilowatt rating means more power for hills and loads. A bigger battery 
 
 The advertised price is not the whole cost. For a used cart, plan for these:
 
-- **Delivery:** a flat ${$(F.ship)} Australia-wide by tail-lift truck when you buy from us.
+- **Delivery:** calculated at checkout from your postcode when you buy from us.
 - **Batteries:** if a cart needs a new set, our 48V sets run from ${lo(byPrice(inSub('batteries', 'cart-sets')))} to ${hi(byPrice(inSub('batteries', 'cart-sets')))}. See the [battery replacement cost guide](/blog/golf-cart-battery-replacement-cost-australia/).
 - **Insurance and registration:** if the cart will go on a public road, rules and costs depend on your state.
 - **Accessories:** accessories and parts are 5% off when your order includes a buggy or cart.
 
-${table(['Used cart', 'Price', 'Price plus flat delivery'], used.map((p) => [pl(p.slug), $(p.price), $(p.price + F.ship)]))}
+${table(['Used cart', 'Price', 'With delivery to Brisbane metro'], used.map((p) => [pl(p.slug), $(p.price), $(p.price + F.freightFor(p, '4000'))]))}
 
 ## Questions to ask any seller
 
@@ -71,7 +71,7 @@ Weights are listed with or without the battery on each product page, so check be
 1. **Course terrain.** Hills favour downhill braking or a remote or GPS model.
 2. **Battery size.** 18-hole and 36-hole packs differ; see our [lithium battery range](/shop/lithium/).
 3. **Accessories.** A scorecard console, drink holder and umbrella holder start from ${price('golf-buggy-drink-holder-gps-and-phone-holder')}; see [golf buggy accessories](/shop/accessories/).
-4. **Delivery.** A flat ${$(F.ship)} Australia-wide by tail-lift truck.
+4. **Delivery.** Calculated at checkout from your postcode.
 5. **Spares.** Wheels and parts are in our [parts range](/shop/parts/).
 `,
 

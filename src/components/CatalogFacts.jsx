@@ -36,8 +36,8 @@ export default function CatalogFacts({ label, products, showBrand = false, showS
     conditions.some((c) => c !== 'New') ? `Condition: ${list(conditions.map((c) => c.toLowerCase()))}.` : '',
     lithium ? `${lithium === products.length ? 'Each' : `${lithium} of these`} lithium pack ${lithium === 1 ? 'carries' : 'products carry'} our 5-year Australian replacement warranty.` : '',
     vehicles
-      ? `Vehicles are delivered Australia-wide by tail-lift truck for a flat ${money(SHOP.shippingFee)}.`
-      : 'Freight for smaller items is confirmed on your order before you pay.',
+      ? `Vehicles are delivered Australia-wide. ${SHOP.freightSummary}`
+      : SHOP.freightSummary,
     `Pay by PayID or bank transfer, or take ${SHOP.cryptoDiscount}% off with Bitcoin or USDT.`,
   ].filter(Boolean);
 

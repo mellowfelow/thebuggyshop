@@ -59,7 +59,7 @@
       },
       {
         "name": "get_policies",
-        "description": "Get Australian nationwide tail-lift shipping fees, 5-year LiFePO4 warranty, and 10% crypto discount rules",
+        "description": "Get how Australian freight is calculated, 5-year LiFePO4 warranty, and 10% crypto discount rules",
         "inputSchema": {
           "type": "object",
           "properties": {}
@@ -109,7 +109,7 @@
       ],
       "currency": "AUD",
       "minimumOrder": 250,
-      "flatShipping": 495,
+      "shipping": "Freight is calculated at checkout from your delivery postcode and what you order.",
       "cryptoDiscountPercent": 10
     }
   },

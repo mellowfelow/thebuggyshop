@@ -143,7 +143,7 @@ export default function HomePage() {
             <div className="space-y-1">
               <p className="font-black text-sm text-slate-900 group-hover:text-[#7A5C22] font-serif transition-colors">Hydraulic Tail-Lift Freight</p>
               <p className="text-xs text-slate-600 leading-relaxed">
-                Flat-rate {money(F.ship)} delivery by hydraulic tail-lift truck to your property gate, club or depot, Australia-wide.
+                Delivery to your property gate, club or depot Australia-wide, with freight calculated at checkout by postcode.
               </p>
             </div>
           </div>

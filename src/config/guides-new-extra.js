@@ -76,7 +76,7 @@ ${table(['If you need to...', 'Consider'], [
 1. Does it have rollover protection and seatbelts for every seat?
 2. What does the manufacturer's manual say about passengers, load and terrain?
 3. What warranty applies to the machine and to the battery, if it has one?
-4. How is it delivered? Our delivery is a flat ${$(F.ship)} by tail-lift truck.
+4. How is it delivered? Freight is calculated at checkout from your delivery postcode and what you order.
 5. What training and protective gear do you need before the first ride?
 
 Our side-by-sides come from brands including ${brands(PRODUCTS.filter((p) => ['side-by-side', 'farm-buggies'].includes(p.subcategory)))}. Use the questions above with every one you consider, and read the manual before you ride.
@@ -87,7 +87,7 @@ Our side-by-sides come from brands including ${brands(PRODUCTS.filter((p) => ['s
 1. What is the engine size and is the transmission automatic?
 2. How many seats does it have, and does every seat have a harness or seatbelt?
 3. What warranty applies, and what spare parts are available?
-4. How is it delivered? Delivery is a flat ${$(F.ship)} by tail-lift truck anywhere in Australia.
+4. How is it delivered? Freight is calculated at checkout from your delivery postcode and what you order.
 5. What does the manual say about passengers, load and terrain?
 
 ## A safety check before every ride
@@ -128,7 +128,7 @@ Braking matters more with a remote buggy that moves ahead of you. ${slope(remote
 2. How does the buggy brake on a slope, and does it have a parking brake?
 3. How big is it folded, and how much does it weigh?
 4. What warranty applies to the buggy, and to the battery?
-5. What is the delivery cost? It is a flat ${$(F.ship)} by tail-lift truck.
+5. What is the delivery cost? Freight is calculated at checkout from your delivery postcode and what you order.
 
 ## Spare batteries and chargers
 
@@ -139,7 +139,7 @@ Lithium golf buggy batteries cost ${range(lithiumPacks)} in our range, and lithi
 
 ${table(['Cost', 'Golf buggy', 'Golf cart'], [
   ['Purchase price', `${$(F.push.min)} to ${$(F.remote.max)} across push, electric and remote`, `${$(F.cart.min)} upward for new carts`],
-  ['Delivery', `Flat ${$(F.ship)} by tail-lift truck`, `Flat ${$(F.ship)} by tail-lift truck`],
+  ['Delivery', 'Priced at checkout by postcode', 'Priced at checkout by postcode'],
   ['Accessories and parts', '5% off when your order includes a buggy', '5% off when your order includes a cart'],
   ['Payment', 'PayID, bank transfer, or 10% off with Bitcoin or USDT', 'The same, plus Pay in 4 on the finance page'],
 ])}
@@ -171,7 +171,7 @@ ${table(['Band', 'Models with downhill braking listed'], [
   ['$2,500 and over', String(downhill.filter((p) => p.price >= 2500).length)],
 ])}
 
-Lower-priced models such as the ${pl(downhill[0].slug)} at ${$(downhill[0].price)} already list a braking feature, so a hilly course does not have to mean the top of the range. Lithium battery packs carry our 5-year Australian replacement warranty, and delivery is a flat ${$(F.ship)}.
+Lower-priced models such as the ${pl(downhill[0].slug)} at ${$(downhill[0].price)} already list a braking feature, so a hilly course does not have to mean the top of the range. Lithium battery packs carry our 5-year Australian replacement warranty, and freight is calculated at checkout.
 `,
   'will-a-golf-buggy-fit-in-my-car': `
 ## Which buggies are lightest to lift?

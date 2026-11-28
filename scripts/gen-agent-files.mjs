@@ -110,7 +110,7 @@ ${BRAND.description}
 - **Headquarters**: ${CONTACT.hq}
 - **Phone / WhatsApp**: ${CONTACT.phone} (${CONTACT.operatingHours})
 - **Currency**: ${SITE.currency} (All prices include 10% Australian GST)
-- **Nationwide Freight**: Flat-rate hydraulic tail-lift delivery to property gates and regional depots across Australia ($${SHOP.shippingFee} AUD).
+- **Nationwide Freight**: Dispatched from Brisbane 4000. ${SHOP.freightSummary}
 - **Payment Methods**: Direct Bank Wire, Australian PayID, and Crypto (Bitcoin BTC / Tether USDT with an instant ${SHOP.cryptoDiscount}% discount).
 - **Warranty**: 5-year Australian replacement warranty on LiFePO4 lithium battery packs. Other warranties are listed on each product page.
 - **Road Compliance**: Pre-fitted state-compliant lighting, dual mirrors, horn, beacons, and pre-filled conditional registration paperwork for QLD TMR, Transport for NSW, and VicRoads.
@@ -256,7 +256,7 @@ const mcpServerCard = {
       },
       {
         "name": "get_policies",
-        "description": "Get Australian nationwide tail-lift shipping fees, 5-year LiFePO4 warranty, and 10% crypto discount rules",
+        "description": "Get how Australian freight is calculated, 5-year LiFePO4 warranty, and 10% crypto discount rules",
         "inputSchema": { "type": "object", "properties": {} }
       },
       {
@@ -281,7 +281,7 @@ const mcpServerCard = {
       "payment": SHOP.paymentMethods,
       "currency": SITE.currency,
       "minimumOrder": SHOP.minOrder,
-      "flatShipping": SHOP.shippingFee,
+      "shipping": SHOP.freightSummary,
       "cryptoDiscountPercent": SHOP.cryptoDiscount
     }
   },
@@ -369,7 +369,7 @@ const acpJson = {
     "payment_methods": SHOP.paymentMethods,
     "currency": SITE.currency,
     "minimum_order_usd": 0,
-    "flat_shipping_fee_aud": SHOP.shippingFee,
+    "shipping": SHOP.freightSummary,
     "crypto_discount_percent": SHOP.cryptoDiscount
   },
   "contact": {

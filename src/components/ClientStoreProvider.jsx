@@ -75,6 +75,7 @@ const cartLine = (product, quantity) => ({
   price: product.price,
   category: product.category,
   subcategory: product.subcategory,
+  shipping: product.shipping, // band and estimated freight weight (src/config/freight.js)
   image: product.images[0],
   quantity: clampQuantity(quantity),
 });
