@@ -4,6 +4,7 @@ import React, { useState } from 'react';
 import Link from 'next/link';
 import { ChevronDown, HelpCircle, MessageCircle, Phone, ArrowRight } from 'lucide-react';
 import { SITE, CONTACT } from '@/src/config/core';
+import { waLink } from '@/src/config/waLink';
 
 /**
  * Accordion of FAQs. Every answer stays in the page HTML (hidden when closed) so search engines and
@@ -88,7 +89,7 @@ export default function CollapsibleFaq({ faqs = [], idPrefix = 'faq', support = 
 
           <div className="flex items-center gap-3 w-full sm:w-auto">
             <a
-              href={`https://wa.me/${CONTACT.whatsapp.replace('+', '')}?text=${encodeURIComponent(`Hi ${SITE.name}, I have a question about golf buggies and delivery.`)}`}
+              href={waLink(`Hi, I have a question about golf buggies and delivery.`)}
               target="_blank"
               rel="noopener noreferrer"
               className="flex-1 sm:flex-none py-2.5 px-4 rounded-xl bg-[#C5A880] hover:bg-[#D4B27C] text-slate-950 font-bold text-xs uppercase tracking-wider transition-all flex items-center justify-center gap-1.5 shadow-md active:scale-95"

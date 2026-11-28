@@ -2,6 +2,7 @@ import { pageMeta } from '@/lib/pageMeta';
 import React from 'react';
 import Link from 'next/link';
 import { SITE, CONTACT } from '@/src/config/site';
+import { waLink } from '@/src/config/waLink';
 import JsonLd from '@/src/components/JsonLd';
 import FinanceCalculatorClient from './FinanceCalculatorClient';
 import { seoTitle, seoDesc } from '@/lib/seo';
@@ -56,9 +57,7 @@ export default function FinancePage() {
           </div>
 
           <a
-            href={`https://wa.me/${CONTACT.whatsapp.replace('+', '')}?text=${encodeURIComponent(
-              "G'day! I would like to discuss finance options and receive a formal commercial invoice."
-            )}`}
+            href={waLink("G'day! I would like to discuss finance options and receive a formal commercial invoice.")}
             target="_blank"
             rel="noopener noreferrer"
             className="py-2.5 px-4 rounded-xl bg-[#25D366] text-[#0B1E13] font-black text-xs uppercase tracking-wider hover:bg-[#20bd5a] transition-colors self-start sm:self-auto"

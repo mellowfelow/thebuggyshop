@@ -5,6 +5,7 @@ import { notFound } from 'next/navigation';
 import Image from 'next/image';
 import { Calendar, Clock, User, ArrowLeft, ArrowRight, MessageCircle, RefreshCw } from 'lucide-react';
 import { SITE, POSTS, CONTACT } from '@/src/config/site';
+import { waLink } from '@/src/config/waLink';
 import { FAQ_BANK } from '@/src/config/faq';
 import JsonLd from '@/src/components/JsonLd';
 import FaqSection from '@/src/components/FaqSection';
@@ -124,7 +125,7 @@ export default async function BlogPostPage({ params }) {
         <h2 className="font-black text-lg text-[#C5A265] font-serif">Need help choosing?</h2>
         <p className="text-xs text-[#D3DFD8]">Our Queensland team can match a buggy, cart or accessories to how you play. Delivery is Australia-wide.</p>
         <a
-          href={`https://wa.me/${CONTACT.whatsapp.replace('+', '')}?text=${encodeURIComponent(`G'day! I just read your guide "${post.title}" and would like some advice.`)}`}
+          href={waLink(`G'day! I just read your guide "${post.title}" and would like some advice.`)}
           target="_blank"
           rel="noopener noreferrer"
           className="inline-flex items-center gap-2 py-2.5 px-4 rounded-xl bg-[#25D366] text-[#071810] font-black text-xs uppercase tracking-wider hover:bg-[#20bd5a] transition-colors"

@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { ShieldCheck, CheckCircle2, AlertCircle, ArrowLeft, MessageSquare, Loader2, Sparkles, Truck, Upload } from 'lucide-react';
 import CopyField from '@/src/components/CopyField';
 import { SITE, CONTACT } from '@/src/config/site';
+import { waLink } from '@/src/config/waLink';
 
 function PaymentDetailsContent() {
   const searchParams = useSearchParams();
@@ -71,7 +72,7 @@ function PaymentDetailsContent() {
             Return to Store
           </Link>
           <a
-            href={`https://wa.me/${CONTACT.whatsapp.replace('+', '')}`}
+            href={waLink()}
             className="px-5 py-2.5 bg-emerald-700 text-white text-sm font-semibold rounded-xl hover:bg-emerald-600 transition-colors inline-flex items-center gap-2"
           >
             <MessageSquare className="w-4 h-4" />
@@ -196,7 +197,7 @@ function PaymentDetailsContent() {
             <span>Upload Payment Receipt</span>
           </Link>
           <a
-            href={`https://wa.me/${(CONTACT.whatsapp || CONTACT.phone || '61480811308').replace(/[^0-9]/g, '')}?text=${encodeURIComponent(`Hi ${SITE.name}, I have sent payment for order ${data.orderNumber}. Here is my receipt confirmation.`)}`}
+            href={waLink(`Hi, I have sent payment for order ${data.orderNumber}. Here is my receipt confirmation.`)}
             target="_blank"
             rel="noopener noreferrer"
             className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3.5 bg-slate-900 hover:bg-slate-800 text-white font-black text-xs uppercase tracking-wider rounded-xl transition-all border border-slate-800 shadow-sm"

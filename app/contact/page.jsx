@@ -2,6 +2,7 @@ import { pageMeta } from '@/lib/pageMeta';
 import React from 'react';
 import Link from 'next/link';
 import { SITE, CONTACT, FORMS, SHOP } from '@/src/config/site';
+import { waLink } from '@/src/config/waLink';
 import JsonLd from '@/src/components/JsonLd';
 import { 
   Phone, 
@@ -86,9 +87,7 @@ export default function ContactPage() {
             </p>
 
             <a
-              href={`https://wa.me/${CONTACT.whatsapp.replace('+', '')}?text=${encodeURIComponent(
-                "G'day! I would like to inquire about golf buggies for sale and freight options."
-              )}`}
+              href={waLink("G'day! I would like to inquire about golf buggies for sale and freight options.")}
               target="_blank"
               rel="noopener noreferrer"
               className="w-full py-3.5 px-4 rounded-xl bg-[#25D366] hover:bg-[#20bd5a] text-[#071810] font-black text-xs uppercase tracking-wider block text-center transition-all shadow-md active:scale-[0.98]"

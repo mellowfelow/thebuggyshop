@@ -30,7 +30,7 @@
         description: "Initiate a WhatsApp order for delivery across Australia. Human completes transaction.",
         inputSchema: { type: "object", properties: { message: { type: "string" } } },
         execute: async ({ message }) => {
-          const greeting = "Hi The Buggy Shop, ";
+          const greeting = "*Website: The Buggy Shop* (thebuggyshoppty.com.au)\n\n";
           const url = `https://wa.me/61480811308?text=${encodeURIComponent(greeting + (message || ''))}`;
           window.open(url, '_blank');
           return { url };

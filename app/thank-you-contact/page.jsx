@@ -2,6 +2,7 @@ import React from 'react';
 import Link from 'next/link';
 import { CheckCircle2, MessageCircle, ArrowRight } from 'lucide-react';
 import { SITE, CONTACT } from '@/src/config/site';
+import { waLink } from '@/src/config/waLink';
 import { seoTitle, seoDesc } from '@/lib/seo';
 
 export const metadata = {
@@ -36,9 +37,7 @@ export default function ThankYouContactPage() {
           Reach our customer desk right now on WhatsApp for immediate pricing, custom specs, and walkaround videos.
         </p>
         <a
-          href={`https://wa.me/${CONTACT.whatsapp.replace('+', '')}?text=${encodeURIComponent(
-            "G'day! I just submitted an inquiry on the website and would like to follow up directly."
-          )}`}
+          href={waLink("G'day! I just submitted an inquiry on the website and would like to follow up directly.")}
           target="_blank"
           rel="noopener noreferrer"
           className="w-full py-3 px-4 rounded-xl bg-[#25D366] text-[#071810] font-black text-xs uppercase tracking-wider block text-center hover:bg-[#20bd5a] transition-colors"

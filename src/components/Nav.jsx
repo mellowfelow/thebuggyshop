@@ -17,6 +17,7 @@ import {
   Award
 } from 'lucide-react';
 import { SITE, CONTACT, ENTITY } from '@/src/config/core';
+import { waLink } from '@/src/config/waLink';
 import { getRootCategories } from '@/src/config/categories';
 import { BRANDS, BRAND_GROUPS, getBrandKind } from '@/src/config/brands';
 import Logo from '@/src/components/Logo';
@@ -340,7 +341,7 @@ export default function Nav({ cartCount = 0, onOpenCart, compareCount = 0 }) {
             <div>📍 Queensland Distribution: {CONTACT.hq}</div>
             <div>⚡ Direct Dispatch: {CONTACT.phoneDisplay}</div>
             <a 
-              href={`https://wa.me/${CONTACT.whatsapp.replace('+', '')}?text=${encodeURIComponent(`Hi ${SITE.name}, I would like to inquire about golf buggy models for sale, stock availability, and nationwide tail-lift freight.`)}`}
+              href={waLink(`Hi, I would like to inquire about golf buggy models for sale, stock availability, and nationwide tail-lift freight.`)}
               target="_blank"
               rel="noopener noreferrer"
               className="block text-center w-full py-3 bg-[#C5A880] hover:bg-[#D4B27C] text-slate-950 font-black rounded-xl uppercase tracking-wider transition-all shadow-md mt-2"

@@ -6,12 +6,13 @@ import { useSearchParams } from 'next/navigation';
 import Link from 'next/link';
 import { CheckCircle2, ArrowRight, Mail, MessageSquare, ShieldCheck, Truck, Phone } from 'lucide-react';
 import { SITE, CONTACT } from '@/src/config/site';
+import { waLink } from '@/src/config/waLink';
 
 function ThankYouOrderContent() {
   const searchParams = useSearchParams();
   const ref = searchParams.get('orderId') || searchParams.get('ref') || '';
 
-  const waGreeting = `Hi ${SITE.name}, I placed an order ${ref ? `(Ref: ${ref})` : ''} and am ready for payment details.`;
+  const waGreeting = `Hi, I placed an order ${ref ? `(Ref: ${ref})` : ''} and am ready for payment details.`;
 
   return (
     <div className="max-w-2xl mx-auto px-4 py-16 sm:py-24 text-center space-y-8">
@@ -67,7 +68,7 @@ function ThankYouOrderContent() {
 
         <div className="pt-2 flex flex-col sm:flex-row gap-3">
           <a
-            href={`https://wa.me/${CONTACT.whatsapp.replace('+', '')}?text=${encodeURIComponent(waGreeting)}`}
+            href={waLink(waGreeting)}
             target="_blank"
             rel="noopener noreferrer"
             className="flex-1 py-3 px-4 rounded-xl bg-[#C5A880] hover:bg-[#D4B27C] text-slate-950 font-black text-xs uppercase tracking-wider text-center transition-all shadow-md active:scale-95 flex items-center justify-center gap-2"

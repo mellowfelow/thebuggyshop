@@ -16,6 +16,7 @@ import {
   FileCheck 
 } from 'lucide-react';
 import { SITE, CONTACT } from '@/src/config/site';
+import { waLink } from '@/src/config/waLink';
 
 function ConfirmPaymentContent() {
   const searchParams = useSearchParams();
@@ -128,7 +129,7 @@ function ConfirmPaymentContent() {
             Return to Homepage
           </Link>
           <a
-            href={`https://wa.me/${(CONTACT.whatsapp || CONTACT.phone || '61480811308').replace(/[^0-9]/g, '')}?text=${encodeURIComponent(`Hi ${SITE.name}, I have just uploaded my payment receipt for order ${orderId}.`)}`}
+            href={waLink(`Hi, I have just uploaded my payment receipt for order ${orderId}.`)}
             className="px-6 py-3 bg-[#25D366] hover:bg-[#20bd5a] text-slate-950 text-xs font-black uppercase tracking-wider rounded-xl transition-colors inline-flex items-center gap-2 shadow-sm"
           >
             <MessageSquare className="w-4 h-4 fill-slate-950" />

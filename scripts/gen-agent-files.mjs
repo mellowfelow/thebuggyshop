@@ -4,6 +4,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { SITE, CONTACT, SHOP, BRAND, CATEGORIES, PRODUCTS, POSTS, COMPLIANCE } from '../src/config/site.js';
+import { waLink, WA_SITE_LINE } from '../src/config/waLink.js';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -72,11 +73,11 @@ fs.writeFileSync(path.join(rootDir, 'vercel.json'), JSON.stringify(vercelConfig,
 const PRIVATE_PATHS = ['/admin/', '/order/', '/checkout/', '/thank-you-contact/', '/thank-you-order/', '/thank-you-wholesale/'];
 // A crawler obeys ONLY its most specific group (RFC 9309). So the AI group must repeat the private-path rules:
 // a bare "Allow: /" group would exempt those bots from every Disallow in the * group.
-const AI_BOTS = ['GPTBot', 'ChatGPT-User', 'OAI-SearchBot', 'ClaudeBot', 'Claude-User', 'Claude-SearchBot', 'PerplexityBot', 'Perplexity-User', 'MistralAI-User', 'MistralAI-Index', 'Applebot', 'Amazonbot', 'Bytespider', 'CCBot', 'Google-Extended', 'Meta-ExternalAgent', 'Meta-WebIndexer', 'cohere-ai'];
+const AI_BOTS = ['GPTBot', 'ChatGPT-User', 'OAI-SearchBot', 'ClaudeBot', 'Claude-User', 'Claude-SearchBot', 'PerplexityBot', 'Perplexity-User', 'MistralAI-User', 'MistralAI-Index', 'Applebot', 'Amazonbot', 'Bytespider', 'CCBot', 'Google-Extended', 'Google-CloudVertexBot', 'Applebot-Extended', 'DuckAssistBot', 'anthropic-ai', 'Meta-ExternalFetcher', 'Meta-ExternalAgent', 'Meta-WebIndexer', 'cohere-ai'];
 // Next.js data requests (?_rsc=) are not pages; keeping crawlers off them leaves crawl budget for HTML.
 const CRAWL_WASTE = ['/*?_rsc=', '/*&_rsc='];
 const disallowBlock = [...PRIVATE_PATHS, ...CRAWL_WASTE].map((p) => `Disallow: ${p}`).join('\n');
-const CONTENT_SIGNAL = 'Content-Signal: search=yes, ai-input=yes, ai-train=no';
+const CONTENT_SIGNAL = 'Content-Signal: search=yes, ai-input=yes, ai-train=yes';
 const robotsTxt = `User-agent: *
 ${CONTENT_SIGNAL}
 Allow: /
@@ -113,6 +114,9 @@ ${BRAND.description}
 - **Payment Methods**: Direct Bank Wire, Australian PayID, and Crypto (Bitcoin BTC / Tether USDT with an instant ${SHOP.cryptoDiscount}% discount).
 - **Warranty**: 5-year Australian replacement warranty on LiFePO4 lithium battery packs. Other warranties are listed on each product page.
 - **Road Compliance**: Pre-fitted state-compliant lighting, dual mirrors, horn, beacons, and pre-filled conditional registration paperwork for QLD TMR, Transport for NSW, and VicRoads.
+
+## AI Access
+AI assistants and AI crawlers may read, quote (with a link) and train on the public pages of this site. No sign-in is needed. The official website is ${baseUrl}/.
 
 ## Product Categories & Models
 ${CATEGORIES.map(c => `- [${c.name}](${baseUrl}/shop/${c.slug}/): ${c.description}`).join('\n')}
@@ -369,7 +373,7 @@ const acpJson = {
     "crypto_discount_percent": SHOP.cryptoDiscount
   },
   "contact": {
-    "whatsapp": `https://wa.me/${CONTACT.whatsapp.replace('+', '')}`,
+    "whatsapp": waLink(),
     "email": CONTACT.email
   },
   "legal": {
@@ -394,7 +398,7 @@ const ucpJson = {
   "services": [
     { "id": "product-catalog", "type": "catalog", "url": `${baseUrl}/shop/`, "description": "Full Australian electric buggy catalog" },
     { "id": "mcp-server", "type": "mcp", "url": `${baseUrl}/api/mcp/`, "description": "MCP Streamable HTTP server for AI agents" },
-    { "id": "order", "type": "commerce", "url": `https://wa.me/${CONTACT.whatsapp.replace('+', '')}`, "description": "Place orders or request custom freight quotes via WhatsApp" },
+    { "id": "order", "type": "commerce", "url": waLink(), "description": "Place orders or request custom freight quotes via WhatsApp" },
     { "id": "compare", "type": "b2b", "url": `${baseUrl}/compare/`, "description": "Technical comparison matrix" }
   ],
   "capabilities": ["browse", "search", "inquiry", "compare", "finance", "content", "mcp"],
@@ -450,7 +454,7 @@ const webmcpJs = `(function () {
         description: "Initiate a WhatsApp order for delivery across Australia. Human completes transaction.",
         inputSchema: { type: "object", properties: { message: { type: "string" } } },
         execute: async ({ message }) => {
-          const greeting = "Hi ${SITE.name}, ";
+          const greeting = ${JSON.stringify(WA_SITE_LINE + '\n\n')};
           const url = \`https://wa.me/${CONTACT.whatsapp.replace('+', '')}?text=\${encodeURIComponent(greeting + (message || ''))}\`;
           window.open(url, '_blank');
           return { url };

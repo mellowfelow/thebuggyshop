@@ -1,5 +1,6 @@
 import { NextResponse } from 'next/server';
 import { SITE, SHOP, CONTACT } from '@/src/config/site';
+import { waLink } from '@/src/config/waLink';
 import { PRODUCTS } from '@/src/config/products';
 import { CATEGORY_TREE } from '@/src/config/categories';
 import { searchProducts } from '@/lib/search';
@@ -300,15 +301,13 @@ export async function POST(request) {
           .map((i) => `• ${i.quantity}x ${i.name} ($${i.price.toLocaleString('en-AU')} AUD)`)
           .join('\n');
 
-        const message = `Hello The Buggy Shop! I would like to order:\n\n${summaryText}\n\nSubtotal: $${subtotal.toLocaleString(
+        const message = `Hi, I would like to order:\n\n${summaryText}\n\nSubtotal: $${subtotal.toLocaleString(
           'en-AU'
         )} AUD\nEstimated with 10% Crypto Rebate: $${totalAfterCrypto.toLocaleString('en-AU')} AUD\n${
           args.notes ? `\nNotes: ${args.notes}` : ''
         }`;
 
-        const whatsappUrl = `https://wa.me/${CONTACT.whatsapp.replace('+', '')}?text=${encodeURIComponent(
-          message
-        )}`;
+        const whatsappUrl = waLink(message);
 
         return NextResponse.json(
           {

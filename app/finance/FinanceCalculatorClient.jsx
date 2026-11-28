@@ -4,6 +4,7 @@ import React, { useState } from 'react';
 import Link from 'next/link';
 import { Calculator, DollarSign, Zap, FileText, CheckCircle2, MessageCircle } from 'lucide-react';
 import { PRODUCTS, CONTACT, SHOP } from '@/src/config/site';
+import { waLink } from '@/src/config/waLink';
 
 export default function FinanceCalculatorClient() {
   const [vehiclePrice, setVehiclePrice] = useState(18990);
@@ -260,11 +261,9 @@ export default function FinanceCalculatorClient() {
             </p>
 
             <a
-              href={`https://wa.me/${CONTACT.whatsapp.replace('+', '')}?text=${encodeURIComponent(
-                `G'day! I would like to get a formal finance quote for golf buggy amount $${vehiclePrice.toLocaleString(
+              href={waLink(`G'day! I would like to get a formal finance quote for golf buggy amount $${vehiclePrice.toLocaleString(
                   'en-AU'
-                )} AUD over ${loanTermMonths} months.`
-              )}`}
+                )} AUD over ${loanTermMonths} months.`)}
               target="_blank"
               rel="noopener noreferrer"
               className="w-full py-3.5 px-4 rounded-xl bg-[#25D366] hover:bg-[#20bd5a] text-[#071810] font-black text-xs uppercase tracking-wider flex items-center justify-center gap-2 transition-all shadow-md active:scale-[0.98]"

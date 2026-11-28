@@ -4,13 +4,12 @@
 import React, { useState } from 'react';
 import { MessageCircle, Phone, X, ShieldCheck, Clock } from 'lucide-react';
 import { SITE, CONTACT } from '@/src/config/core';
+import { waLink } from '@/src/config/waLink';
 
 export default function ChatHub() {
   const [isOpen, setIsOpen] = useState(false);
 
-  const defaultWaUrl = `https://wa.me/${CONTACT.whatsapp.replace('+', '')}?text=${encodeURIComponent(
-    `Hi ${SITE.name}, I would like to speak with your sales desk about golf buggy models for sale, stock availability, freight, or lithium specs.`
-  )}`;
+  const defaultWaUrl = waLink(`Hi, I would like to speak with your sales desk about golf buggy models for sale, stock availability, freight, or lithium specs.`);
 
   return (
     <div className="fixed bottom-6 right-6 z-40 flex flex-col items-end space-y-3" id="chat-hub-container">

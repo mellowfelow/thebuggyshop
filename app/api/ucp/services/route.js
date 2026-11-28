@@ -1,5 +1,6 @@
 import { NextResponse } from 'next/server';
 import { SITE, CONTACT, SHOP } from '@/src/config/site';
+import { waLink } from '@/src/config/waLink';
 
 export async function GET() {
   return NextResponse.json(
@@ -27,7 +28,7 @@ export async function GET() {
         {
           id: 'order',
           type: 'commerce',
-          url: `https://wa.me/${CONTACT.whatsapp.replace('+', '')}`,
+          url: waLink(),
           description: 'Place vehicle inquiries and orders via WhatsApp',
         },
         {

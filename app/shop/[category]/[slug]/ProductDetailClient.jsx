@@ -20,6 +20,7 @@ import {
 } from 'lucide-react';
 import { useStore } from '@/src/components/ClientStoreProvider';
 import { SITE, CONTACT, SHOP, BUNDLE } from '@/src/config/core';
+import { waLink } from '@/src/config/waLink';
 import ProductCard from '@/src/components/ProductCard';
 import Image from 'next/image';
 import { productImageAlt } from '@/lib/seo';
@@ -34,9 +35,7 @@ export default function ProductDetailClient({ product, relatedProducts, brandHre
   const payIn4Amount = Math.round(product.price / 4);
   const cryptoPrice = Math.round(product.price * (1 - SHOP.cryptoDiscount / 100));
 
-  const waQuoteUrl = `https://wa.me/${CONTACT.whatsapp.replace('+', '')}?text=${encodeURIComponent(
-    `G'day! I would like to check stock, and freight timing for *${product.name}* ($${product.price.toLocaleString('en-AU')} AUD).`
-  )}`;
+  const waQuoteUrl = waLink(`G'day! I would like to check stock, and freight timing for *${product.name}* ($${product.price.toLocaleString('en-AU')} AUD).`);
 
   // Only facts the product record carries are shown. No fallback specs: a golf club has no motor, a part has no range.
   const specs = product.specs || {};

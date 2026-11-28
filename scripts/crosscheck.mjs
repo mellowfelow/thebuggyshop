@@ -98,6 +98,16 @@ const { BRANDS } = await imp('src/config/brands.js');
   for (const p of ['faq', 'wholesale', 'shipping', 'returns', 'privacy', 'terms']) exists(`app/${p}/page.jsx`) ? 0 : fail('B6e', `missing page /${p}/`);
 }
 
+// ---------------------------------------------------------------- B20 WhatsApp website line + AI access
+{
+  // waLinkTo (admin -> customer) is the only other builder; every customer -> shop link must go through src/config/waLink.js.
+  const allowed = new Set(['src/config/waLink.js', 'lib/whatsapp.js', 'app/admin/orders/[id]/page.jsx']);
+  const inline = codeFiles.filter((f) => !f.startsWith('scripts/') && !allowed.has(f.replace(/\\/g, '/')) && /wa\.me\//.test(read(f)));
+  inline.length ? fail('B20a', `WhatsApp link built without the website line (use waLink): ${inline.join(', ')}`) : pass('B20a', 'customer WhatsApp links all use waLink');
+  const robots = read('public/robots.txt');
+  /ai-input=no|ai-train=no|search=no/.test(robots) || /^Disallow: \/\s*$/m.test(robots) ? fail('B20b', 'robots.txt blocks AI search, reading or training') : pass('B20b', 'robots.txt allows AI search, reading and training');
+}
+
 // ---------------------------------------------------------------- B7 taxonomy + product integrity
 {
   const roots = CATEGORY_TREE.filter((c) => !c.parent && c.id !== 'brands');

@@ -19,6 +19,7 @@ import {
   HelpCircle
 } from 'lucide-react';
 import { SITE, BRAND, CONTACT, CATEGORIES, PRODUCTS, POSTS, SHOP, REVIEW_STATS } from '@/src/config/site';
+import { waLink } from '@/src/config/waLink';
 import JsonLd from '@/src/components/JsonLd';
 import HomeClientProducts from './HomeClientProducts';
 import ReviewsCarousel from '@/src/components/ReviewsCarousel';
@@ -478,9 +479,7 @@ export default function HomePage() {
 
           <div className="flex flex-wrap items-center justify-center gap-4 pt-2">
             <a
-              href={`https://wa.me/${CONTACT.whatsapp.replace('+', '')}?text=${encodeURIComponent(
-                `Hi ${SITE.name}, I would like to inquire about golf buggies for sale, stock availability, and nationwide delivery.`
-              )}`}
+              href={waLink(`Hi, I would like to inquire about golf buggies for sale, stock availability, and nationwide delivery.`)}
               target="_blank"
               rel="noopener noreferrer"
               className="py-4 px-8 rounded-xl bg-emerald-700 hover:bg-emerald-600 text-white font-black text-sm uppercase tracking-wider transition-all shadow-lg flex items-center gap-2 active:scale-[0.98]"

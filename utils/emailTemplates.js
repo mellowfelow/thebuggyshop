@@ -4,6 +4,7 @@
 // All domain links dynamically resolve the live host so Zoho Mail notifications directly open the admin dashboard.
 
 import { SITE, CONTACT, REPLY } from '@/src/config/site';
+import { waLink } from '@/src/config/waLink';
 import { money, paymentMethodParts, paymentTermsHtml } from '@/lib/order';
 
 // Palette constants driven directly by SITE.reply config
@@ -502,7 +503,7 @@ export function paymentDetailsEmail(order, { methodId = 'bank-transfer', parsedF
                 </a>
               </td>
               <td width="48%" style="padding-left: 2%;">
-                <a href="https://wa.me/${(CONTACT.whatsapp || CONTACT.phone || '61480811308').replace(/[^0-9]/g, '')}?text=${encodeURIComponent(`Hi ${SITE.name}, I have sent payment for order ${ref}. Here is my receipt confirmation.`)}" target="_blank" style="display: block; text-align: center; padding: 12px 14px; font-size: 13px; font-weight: 700; color: #0B111E; background-color: #25D366; text-decoration: none; border-radius: 8px;">
+                <a href="${waLink(`Hi, I have sent payment for order ${ref}. Here is my receipt confirmation.`)}" target="_blank" style="display: block; text-align: center; padding: 12px 14px; font-size: 13px; font-weight: 700; color: #0B111E; background-color: #25D366; text-decoration: none; border-radius: 8px;">
                   💬 Confirm via WhatsApp
                 </a>
               </td>
