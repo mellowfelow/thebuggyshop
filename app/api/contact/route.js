@@ -12,8 +12,11 @@ import {
 import { CONTACT, FORMS, SITE } from '@/src/config/site';
 import { PRODUCTS } from '@/src/config/products';
 import { computeTotals } from '@/lib/bundle';
+import { buildPayment } from '@/lib/payment';
 
 const PRODUCT_BY_SLUG = new Map(PRODUCTS.map((p) => [p.slug, p]));
+
+const AU_STATES = new Set(['QLD', 'NSW', 'VIC', 'SA', 'WA', 'TAS', 'ACT', 'NT']);
 
 function getRequestBaseUrl() {
   return getSiteBaseUrl();
@@ -59,10 +62,9 @@ export async function POST(request) {
       const {
         customer = {},
         items = [],
-        paymentMethod = 'Direct Bank Transfer (Osko / Fast EFT)',
-        channel = 'email', // 'email' | 'whatsapp'
         orderRef,
       } = body;
+      const channel = body.channel === 'whatsapp' ? 'whatsapp' : 'email';
 
       const suppliedRef = String(orderRef || body.orderNumber || '').trim().toUpperCase();
       const orderNumber = /^[A-Z]{2,6}-[A-Z2-9]{6}$/.test(suppliedRef) ? suppliedRef : generateOrderRef();
@@ -77,15 +79,25 @@ export async function POST(request) {
       if (!Array.isArray(items) || items.length === 0 || items.length > 60) {
         return NextResponse.json({ success: false, message: 'Your cart is empty or invalid.' }, { status: 400 });
       }
-      if (!isEmail(clean(customer.email, 200)) || !clean(customer.name, 120)) {
+      // Everything stored or emailed comes from this cleaned copy, never from the raw request: the address
+      // we validate is the address we send to.
+      const buyer = {
+        name: clean(customer?.name, 120).replace(/[\r\n]+/g, ' '),
+        email: clean(customer?.email, 200),
+        phone: clean(customer?.phone, 40),
+        address: clean(customer?.address, 300),
+        state: clean(customer?.state, 3).toUpperCase(),
+        postcode: clean(customer?.postcode, 12),
+        notes: clean(customer?.notes, 1500),
+      };
+      if (!buyer.name || !isEmail(buyer.email) || /[,;<>"]/.test(buyer.email)) {
         return NextResponse.json({ success: false, message: 'A valid name and email are required for order dispatch.' }, { status: 400 });
       }
-
-      if (!customer.email || !customer.name) {
-        return NextResponse.json(
-          { success: false, message: 'Name and email are required for order dispatch.' },
-          { status: 400 }
-        );
+      if (buyer.phone.replace(/\D/g, '').length < 8 || !buyer.address) {
+        return NextResponse.json({ success: false, message: 'A contact phone number and street delivery address are required.' }, { status: 400 });
+      }
+      if (!AU_STATES.has(buyer.state) || (buyer.postcode && !/^\d{4}$/.test(buyer.postcode))) {
+        return NextResponse.json({ success: false, message: 'Please check your state and 4-digit postcode.' }, { status: 400 });
       }
 
       // Never trust prices or totals from the browser: rebuild every line from our catalogue and
@@ -97,66 +109,70 @@ export async function POST(request) {
           return NextResponse.json({ success: false, message: 'An item in your cart is no longer available. Please refresh your cart and try again.' }, { status: 400 });
         }
         const quantity = Math.min(99, Math.max(1, Math.floor(Number(raw?.quantity)) || 1));
-        cleanItems.push({ slug: p.slug, name: p.name, price: p.price, category: p.category, subcategory: p.subcategory, image: p.images?.[0] || '', quantity });
+        cleanItems.push({ slug: p.slug, sku: p.sku, name: p.name, price: p.price, category: p.category, subcategory: p.subcategory, image: p.images?.[0] || '', quantity });
       }
-      const isCrypto = /crypto/i.test(String(body.paymentRail || body.paymentMethodId || ''));
-      const totals = computeTotals(cleanItems, { isCrypto });
+      const rail = String(body.paymentRail || '');
+      const totals = computeTotals(cleanItems, { isCrypto: rail === 'crypto' });
+      const payment = buildPayment({ rail, plan: body.paymentSchedule, total: totals.total });
 
       const orderRecord = {
         id: orderNumber,
         orderNumber,
-        customer: {
-          name: clean(customer.name, 120),
-          email: clean(customer.email, 200),
-          phone: clean(customer.phone, 40),
-          address: clean(customer.address, 300),
-          state: clean(customer.state, 40),
-          postcode: clean(customer.postcode, 12),
-          notes: clean(customer.notes, 1500),
-        },
+        customer: buyer,
         items: cleanItems,
         subtotal: totals.subtotal,
         bundleDiscount: totals.bundleDiscount, // 5% off accessories and parts when the order has a buggy or cart
         discount: totals.cryptoDiscount, // crypto rebate (kept under the original field name)
         shipping: totals.shipping,
         total: totals.total,
-        paymentMethod,
+        ...payment, // paymentMethod label, paymentMethodId, rail, schedule and Pay in 4 splits
         channel,
         status: 'pending',
         createdAt: new Date().toISOString(),
       };
 
       // 1. Save to Redis order store
-      let saved = null;
+      let stored = false;
       try {
-        saved = await saveOrder(orderRecord);
+        stored = (await saveOrder(orderRecord)).persisted;
       } catch (saveErr) {
         console.error('[contact/route] Failed to save order to store:', saveErr);
       }
 
       // 2. Send Shop Notification Email to Admin Desk (Zoho Mail)
       const adminDest = process.env.ORDER_EMAIL || FORMS.destinations?.order || CONTACT.email;
+      let shopNotified = false;
       try {
         const adminEmailHtml = orderNotificationEmail(orderRecord, baseUrl);
-        await sendMail({
+        shopNotified = (await sendMail({
           to: adminDest,
-          subject: `[New Order ${orderNumber}] ${customer.name} - ${channel === 'whatsapp' ? 'WhatsApp' : 'Web'} Checkout`,
+          subject: `[New Order ${orderNumber}] ${buyer.name} - ${channel === 'whatsapp' ? 'WhatsApp' : 'Web'} Checkout`,
           html: adminEmailHtml,
-          replyTo: customer.email,
-        });
+          replyTo: buyer.email,
+        })).sent;
       } catch (mailErr) {
         console.error('[contact/route] Failed to dispatch admin order email:', mailErr);
       }
 
+      // Never tell a customer an order is in when we neither stored it nor emailed it to the shop.
+      if (!stored && !shopNotified) {
+        console.error(`[contact/route] Order ${orderNumber} was neither stored nor emailed to the shop.`);
+        return NextResponse.json(
+          { success: false, message: `We could not record your order. Your cart is saved. Please try again, or call or WhatsApp us on ${CONTACT.phoneDisplay}.` },
+          { status: 502 }
+        );
+      }
+
       // 3. UNCONDITIONAL Customer Confirmation Email (sent on both Web and WhatsApp checkouts)
+      let confirmationSent = false;
       try {
         const customerEmailHtml = orderConfirmationEmail(orderRecord, baseUrl);
-        await sendMail({
-          to: customer.email,
+        confirmationSent = (await sendMail({
+          to: buyer.email,
           subject: `Order Confirmation: ${orderNumber} - The Buggy Shop`,
           html: customerEmailHtml,
           replyTo: adminDest,
-        });
+        })).sent;
       } catch (custMailErr) {
         console.error('[contact/route] Failed to dispatch customer confirmation email:', custMailErr);
       }
@@ -165,7 +181,8 @@ export async function POST(request) {
         success: true,
         orderId: orderNumber,
         orderNumber,
-        message: 'Order received and confirmed. Payment instructions dispatched.',
+        confirmationSent,
+        message: 'Order received. Payment instructions will follow by email.',
       });
     }
 

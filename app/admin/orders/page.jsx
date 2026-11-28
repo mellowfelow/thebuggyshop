@@ -116,6 +116,7 @@ export default function AdminOrdersListPage() {
             { id: 'all', label: 'All' },
             { id: 'pending', label: 'Pending' },
             { id: 'payment_sent', label: 'Sent' },
+            { id: 'receipt_submitted', label: 'Receipt to verify' },
             { id: 'payment_confirmed', label: 'Confirmed' },
           ].map((pill) => (
             <button

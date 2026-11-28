@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { 
@@ -25,6 +25,7 @@ import { SITE, CONTACT, REPLY } from '@/src/config/core';
 import { waOrderLink } from '@/lib/whatsapp';
 import { generateOrderRef, money } from '@/lib/order';
 import { computeTotals } from '@/lib/bundle';
+import { buildPayment, monthEndDates as getMonthEndDates, splitInFour } from '@/lib/payment';
 import { BundleNote } from '@/src/components/BundleOffer';
 import Image from 'next/image';
 
@@ -41,7 +42,7 @@ const AUSTRALIAN_STATES = [
 
 export default function CheckoutClient() {
   const router = useRouter();
-  const { cart, updateQuantity, removeFromCart, clearCart } = useStore();
+  const { cart, updateQuantity, removeFromCart, clearCart, syncCart, cartNotice } = useStore();
 
   const [customerName, setCustomerName] = useState('');
   const [customerEmail, setCustomerEmail] = useState('');
@@ -54,6 +55,17 @@ export default function CheckoutClient() {
   const [paymentPlan, setPaymentPlan] = useState('full'); // 'full' | 'pay-in-4'
   const [submitting, setSubmitting] = useState(false);
   const [errorMsg, setErrorMsg] = useState('');
+  const [placed, setPlaced] = useState(false);
+  const errorRef = useRef(null);
+
+  useEffect(() => {
+    syncCart().catch(() => {});
+  }, [syncCart]);
+
+  // The buttons sit well below the top of a long form: bring any problem into view.
+  useEffect(() => {
+    if (errorMsg) errorRef.current?.scrollIntoView({ block: 'center', behavior: 'smooth' });
+  }, [errorMsg]);
 
   const isCrypto = selectedPayment === 'crypto';
   const isPayIn4 = paymentPlan === 'pay-in-4';
@@ -61,22 +73,12 @@ export default function CheckoutClient() {
   const totals = computeTotals(cart, { isCrypto });
   const { subtotal, bundleDiscount, cryptoDiscount: cryptoDiscountAmount, shipping: shippingFee, total } = totals;
 
-  // Pay in 4 Smart Calculation (1st installment today, 3 remaining at month-end)
-  const payIn4Installment = Math.round(total / 4);
-  const payIn4FinalInstallment = total - (payIn4Installment * 3);
+  // Shown on the "crypto" option before it is selected, so it must be worked out separately.
+  const cryptoSaving = computeTotals(cart, { isCrypto: true }).cryptoDiscount;
+  const hasRideOnCart = cart.some((i) => i.category === 'luxury-golf-carts');
 
-  // Dynamic month end dates for the 3 subsequent installments
-  const getMonthEndDates = (count = 3) => {
-    const dates = [];
-    const now = new Date();
-    for (let i = 1; i <= count; i++) {
-      const lastDay = new Date(now.getFullYear(), now.getMonth() + i + 1, 0);
-      dates.push(
-        lastDay.toLocaleDateString('en-AU', { day: 'numeric', month: 'short', year: 'numeric' })
-      );
-    }
-    return dates;
-  };
+  // Pay in 4: 1st installment today, 3 at month-end (same maths as the order API, lib/payment.js)
+  const { each: payIn4Installment, last: payIn4FinalInstallment } = splitInFour(total);
   const monthEndDates = getMonthEndDates(3);
 
   const handleOrderSubmission = async (channel = 'email') => {
@@ -86,16 +88,21 @@ export default function CheckoutClient() {
       setErrorMsg('Please enter your full name.');
       return;
     }
-    if (!customerEmail.trim() || !customerEmail.includes('@')) {
+    if (!/^[^\s@,;<>"]+@[^\s@,;<>"]+\.[^\s@,;<>"]{2,}$/.test(customerEmail.trim())) {
       setErrorMsg('Please enter a valid email address for your order confirmation and payment details.');
       return;
     }
-    if (!customerPhone.trim()) {
+    if (customerPhone.replace(/\D/g, '').length < 8) {
       setErrorMsg('Please provide a contact phone number for freight dispatch.');
       return;
     }
     if (!customerAddress.trim()) {
       setErrorMsg('Please provide your street delivery address.');
+      return;
+    }
+
+    if (customerPostcode.trim() && !/^\d{4}$/.test(customerPostcode.trim())) {
+      setErrorMsg('Please enter a 4-digit postcode, or leave it blank.');
       return;
     }
 
@@ -107,21 +114,6 @@ export default function CheckoutClient() {
     setSubmitting(true);
     const orderRef = generateOrderRef();
 
-    let railLabel = 'Direct Bank Transfer (Osko / Fast EFT)';
-    let paymentMethodId = 'bank-transfer';
-
-    if (selectedPayment === 'crypto') {
-      railLabel = 'Bitcoin (BTC) / Tether (USDT) (10% Instant Rebate Applied)';
-      paymentMethodId = 'crypto-BTC';
-    } else if (selectedPayment === 'pay-id') {
-      railLabel = 'Australian PayID Instant Settlement';
-      paymentMethodId = 'pay-id';
-    }
-
-    const paymentMethodLabel = isPayIn4
-      ? `${railLabel} [Commercial Pay in 4 Plan: $${payIn4Installment.toLocaleString('en-AU')} Due Today · Remaining 3 Monthly at Month-End]`
-      : `${railLabel} [Pay in Full: $${total.toLocaleString('en-AU')}]`;
-
     const orderData = {
       orderNumber: orderRef,
       orderRef,
@@ -131,25 +123,7 @@ export default function CheckoutClient() {
       discount: cryptoDiscountAmount,
       bundleDiscount,
       total,
-      paymentMethod: paymentMethodLabel,
-      paymentMethodId,
-      paymentRail: selectedPayment,
-      paymentSchedule: isPayIn4 ? 'pay-in-4' : 'full',
-      isPayIn4,
-      installmentPlan: isPayIn4 ? {
-        type: 'pay-in-4',
-        rail: selectedPayment,
-        railLabel,
-        firstInstallment: payIn4Installment,
-        monthlyInstallment: payIn4Installment,
-        finalInstallment: payIn4FinalInstallment,
-        schedule: [
-          { split: 1, label: '1st Installment (Due Today)', dueDate: 'Due Today', amount: payIn4Installment },
-          { split: 2, label: `2nd Installment (${monthEndDates[0]})`, dueDate: monthEndDates[0], amount: payIn4Installment },
-          { split: 3, label: `3rd Installment (${monthEndDates[1]})`, dueDate: monthEndDates[1], amount: payIn4Installment },
-          { split: 4, label: `4th Installment (${monthEndDates[2]})`, dueDate: monthEndDates[2], amount: payIn4FinalInstallment },
-        ]
-      } : null,
+      ...buildPayment({ rail: selectedPayment, plan: paymentPlan, total }),
       channel,
       customer: {
         name: customerName.trim(),
@@ -179,28 +153,36 @@ export default function CheckoutClient() {
         }),
       });
 
-      if (res.ok) {
+      const data = await res.json().catch(() => ({}));
+      if (res.ok && data.success) {
+        setPlaced(true); // stops the "cart is empty" screen flashing while the next page loads
         clearCart();
-        router.push(`/thank-you-order/?orderId=${orderRef}`);
+        const noEmail = data.confirmationSent === false ? '&email=0' : '';
+        router.push(`/thank-you-order/?orderId=${encodeURIComponent(data.orderNumber || orderRef)}${noEmail}`);
+      } else if (channel === 'whatsapp') {
+        setErrorMsg(`${data.message || 'We could not record your order online.'} Please send the WhatsApp message we opened so we have your details.`);
       } else {
-        const errData = await res.json().catch(() => ({}));
-        if (channel === 'whatsapp') {
-          setErrorMsg('Order details could not be logged, but your WhatsApp request was prepared.');
-        } else {
-          setErrorMsg(errData.message || 'There was an issue processing your order. Please try again or contact us directly.');
-        }
+        setErrorMsg(data.message || 'There was an issue processing your order. Please try again or contact us directly.');
       }
     } catch (err) {
       console.error('Order submission error:', err);
-      if (channel === 'whatsapp') {
-        setErrorMsg('Order details could not be logged, but your WhatsApp request was prepared.');
-      } else {
-        setErrorMsg('There was an issue processing your order. Please check your connection and try again.');
-      }
+      setErrorMsg(channel === 'whatsapp'
+        ? 'We could not record your order online. Please send the WhatsApp message we opened so we have your details.'
+        : 'There was an issue processing your order. Please check your connection and try again.');
     } finally {
       setSubmitting(false);
     }
   };
+
+  if (placed) {
+    return (
+      <div className="max-w-3xl mx-auto py-24 px-4 text-center space-y-4" role="status">
+        <Loader2 className="w-8 h-8 mx-auto animate-spin text-[#C5A880]" />
+        <h1 className="text-2xl font-black text-slate-900 font-serif">Order received</h1>
+        <p className="text-sm text-slate-600">Loading your confirmation.</p>
+      </div>
+    );
+  }
 
   if (cart.length === 0) {
     return (
@@ -244,10 +226,8 @@ export default function CheckoutClient() {
         </p>
       </div>
 
-      {errorMsg && (
-        <div className="p-4 bg-rose-50 border border-rose-200 rounded-xl text-rose-800 text-sm font-medium flex items-center gap-3">
-          <span>{errorMsg}</span>
-        </div>
+      {cartNotice && (
+        <p role="status" className="p-4 bg-amber-50 border border-amber-300 rounded-xl text-amber-900 text-sm font-medium">{cartNotice}</p>
       )}
 
       {/* Main 2-Column Grid */}
@@ -269,12 +249,13 @@ export default function CheckoutClient() {
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div className="sm:col-span-2">
-                <label className="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1.5">
+                <label htmlFor="co-name" className="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1.5">
                   Full Name / Entity Name <span className="text-rose-500">*</span>
                 </label>
                 <input
                   type="text"
                   value={customerName}
+                  id="co-name" name="name" autoComplete="name" maxLength={120}
                   onChange={(e) => setCustomerName(e.target.value)}
                   placeholder="e.g. Harrison Sterling"
                   required
@@ -283,12 +264,13 @@ export default function CheckoutClient() {
               </div>
 
               <div>
-                <label className="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1.5">
+                <label htmlFor="co-email" className="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1.5">
                   Email Address <span className="text-rose-500">*</span>
                 </label>
                 <input
                   type="email"
                   value={customerEmail}
+                  id="co-email" name="email" autoComplete="email" maxLength={200}
                   onChange={(e) => setCustomerEmail(e.target.value)}
                   placeholder="name@domain.com.au"
                   required
@@ -298,12 +280,13 @@ export default function CheckoutClient() {
               </div>
 
               <div>
-                <label className="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1.5">
+                <label htmlFor="co-phone" className="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1.5">
                   Phone Number <span className="text-rose-500">*</span>
                 </label>
                 <input
                   type="tel"
                   value={customerPhone}
+                  id="co-phone" name="tel" autoComplete="tel" maxLength={40}
                   onChange={(e) => setCustomerPhone(e.target.value)}
                   placeholder="e.g. 0480 811 308"
                   required
@@ -313,12 +296,13 @@ export default function CheckoutClient() {
               </div>
 
               <div className="sm:col-span-2">
-                <label className="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1.5">
+                <label htmlFor="co-address" className="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1.5">
                   Street Delivery Address <span className="text-rose-500">*</span>
                 </label>
                 <input
                   type="text"
                   value={customerAddress}
+                  id="co-address" name="address" autoComplete="street-address" maxLength={300}
                   onChange={(e) => setCustomerAddress(e.target.value)}
                   placeholder="Street address, property name, or club facility"
                   required
@@ -327,11 +311,12 @@ export default function CheckoutClient() {
               </div>
 
               <div>
-                <label className="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1.5">
+                <label htmlFor="co-state" className="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1.5">
                   State / Territory <span className="text-rose-500">*</span>
                 </label>
                 <select
                   value={customerState}
+                  id="co-state" name="state" autoComplete="address-level1"
                   onChange={(e) => setCustomerState(e.target.value)}
                   className="w-full px-4 py-3 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-[#C5A880] focus:border-transparent bg-slate-50/50"
                 >
@@ -344,12 +329,13 @@ export default function CheckoutClient() {
               </div>
 
               <div>
-                <label className="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1.5">
+                <label htmlFor="co-postcode" className="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1.5">
                   Postcode
                 </label>
                 <input
                   type="text"
                   value={customerPostcode}
+                  id="co-postcode" name="postcode" autoComplete="postal-code" inputMode="numeric" maxLength={4}
                   onChange={(e) => setCustomerPostcode(e.target.value)}
                   placeholder="e.g. 4214"
                   className="w-full px-4 py-3 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-[#C5A880] focus:border-transparent bg-slate-50/50"
@@ -357,11 +343,12 @@ export default function CheckoutClient() {
               </div>
 
               <div className="sm:col-span-2">
-                <label className="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1.5">
+                <label htmlFor="co-notes" className="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1.5">
                   Access &amp; Delivery Instructions (Optional)
                 </label>
                 <textarea
                   value={deliveryNotes}
+                  id="co-notes" name="notes" maxLength={1500}
                   onChange={(e) => setDeliveryNotes(e.target.value)}
                   rows={2}
                   placeholder="e.g., Gate code #4820, deliver directly to golf pro-shop bay, or acreage driveway note"
@@ -474,7 +461,7 @@ export default function CheckoutClient() {
                       </span>
                     </div>
                     <span className="text-xs text-slate-600 block mt-0.5">
-                      Save ${cryptoDiscountAmount.toLocaleString('en-AU')} AUD instantly. Dedicated deposit wallet address dispatched via email.
+                      Save ${cryptoSaving.toLocaleString('en-AU')} AUD instantly. Dedicated deposit wallet address dispatched via email.
                     </span>
                   </div>
                 </div>
@@ -649,6 +636,12 @@ export default function CheckoutClient() {
             </div>
           </div>
 
+          {errorMsg && (
+            <div ref={errorRef} role="alert" className="p-4 bg-rose-50 border border-rose-300 rounded-xl text-rose-800 text-sm font-medium">
+              {errorMsg}
+            </div>
+          )}
+
           {/* Section 3: Submission Channel Choice */}
           <div className="bg-gradient-to-b from-slate-900 to-slate-950 text-white rounded-2xl border border-slate-800 p-6 sm:p-8 shadow-xl space-y-6">
             <div className="space-y-1">
@@ -699,7 +692,7 @@ export default function CheckoutClient() {
               </span>
               <span className="flex items-center gap-1.5 text-[#C5A880]">
                 <ShieldCheck className="w-3.5 h-3.5" />
-                <span>5-Year LiFePO4 Warranty</span>
+                <span>5-Year LiFePO4 Battery Warranty</span>
               </span>
             </div>
           </div>
@@ -714,7 +707,6 @@ export default function CheckoutClient() {
               <h2 className="font-black text-slate-900 font-serif text-base">
                 Order Summary ({cart.reduce((sum, item) => sum + item.quantity, 0)} Items)
               </h2>
-              <span className="text-xs text-slate-500 font-bold">Australian Fleet</span>
             </div>
 
             {/* Cart Items List */}
@@ -729,6 +721,7 @@ export default function CheckoutClient() {
                     <span className="text-xs font-bold text-[#C5A880] block mt-0.5">
                       ${item.price.toLocaleString('en-AU')} AUD
                     </span>
+                    {item.sku && <span className="text-[10px] text-slate-500 font-mono block truncate">SKU {item.sku}</span>}
                     
                     {/* Stepper Inside Checkout Summary */}
                     <div className="flex items-center gap-2 mt-1.5">
@@ -737,6 +730,7 @@ export default function CheckoutClient() {
                           type="button"
                           onClick={() => updateQuantity(item.slug, item.quantity - 1)}
                           className="px-1.5 py-0.5 hover:bg-slate-200 text-slate-700"
+                          aria-label={`Decrease quantity of ${item.name}`}
                         >
                           <Minus className="w-3 h-3" />
                         </button>
@@ -745,6 +739,7 @@ export default function CheckoutClient() {
                           type="button"
                           onClick={() => updateQuantity(item.slug, item.quantity + 1)}
                           className="px-1.5 py-0.5 hover:bg-slate-200 text-slate-700"
+                          aria-label={`Increase quantity of ${item.name}`}
                         >
                           <Plus className="w-3 h-3" />
                         </button>
@@ -862,13 +857,15 @@ export default function CheckoutClient() {
 
             {/* Trust Assurances */}
             <div className="p-4 bg-slate-50 rounded-xl border border-slate-200 space-y-2 text-xs text-slate-600">
+              {hasRideOnCart && (
+                <div className="flex items-center gap-2">
+                  <CheckCircle2 className="w-4 h-4 text-[#C5A880] shrink-0" />
+                  <span>Pre-Delivery Road Compliance Inspection Included</span>
+                </div>
+              )}
               <div className="flex items-center gap-2">
                 <CheckCircle2 className="w-4 h-4 text-[#C5A880] shrink-0" />
-                <span>Pre-Delivery Road Compliance Inspection Included</span>
-              </div>
-              <div className="flex items-center gap-2">
-                <CheckCircle2 className="w-4 h-4 text-[#C5A880] shrink-0" />
-                <span>5-Year LiFePO4 Domestic Replacement Warranty</span>
+                <span>5-Year Domestic Replacement Warranty on LiFePO4 Batteries</span>
               </div>
               <div className="flex items-center gap-2">
                 <CheckCircle2 className="w-4 h-4 text-[#C5A880] shrink-0" />

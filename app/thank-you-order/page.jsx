@@ -12,6 +12,7 @@ function ThankYouOrderContent() {
   const searchParams = useSearchParams();
   const ref = searchParams.get('orderId') || searchParams.get('ref') || '';
 
+  const emailFailed = searchParams.get('email') === '0';
   const waGreeting = `Hi, I placed an order ${ref ? `(Ref: ${ref})` : ''} and am ready for payment details.`;
 
   return (
@@ -32,7 +33,9 @@ function ThankYouOrderContent() {
           Your Golf Buggy Order Is Registered.
         </h1>
         <p className="text-sm text-slate-600 leading-relaxed max-w-lg mx-auto">
-          We have generated your order file and sent an immediate confirmation to your email. Please watch your inbox for your official payment and dispatch instructions.
+          {emailFailed
+            ? 'Your order is recorded, but we could not send the confirmation email. Please message or call us with your order reference so we can send your payment details.'
+            : 'We have generated your order file and sent an immediate confirmation to your email. Please watch your inbox for your official payment and dispatch instructions.'}
         </p>
       </div>
 

@@ -1,5 +1,6 @@
 import { NextResponse } from 'next/server';
 import { getOrder } from '@/lib/orderStore';
+import { rateLimit, clientIp } from '@/lib/rateLimit';
 import { paymentMethodParts, paymentTermsLines, money } from '@/lib/order';
 
 /**
@@ -12,6 +13,11 @@ import { paymentMethodParts, paymentTermsLines, money } from '@/lib/order';
  */
 export async function GET(request) {
   try {
+    const { allowed } = rateLimit(`pay-details:${clientIp(request)}`, { limit: 40, windowMs: 10 * 60 * 1000 });
+    if (!allowed) {
+      return NextResponse.json({ error: 'Too many requests. Please wait a few minutes.' }, { status: 429 });
+    }
+
     const { searchParams } = new URL(request.url);
     const id = searchParams.get('id');
 

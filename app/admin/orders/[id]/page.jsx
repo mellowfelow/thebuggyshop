@@ -163,7 +163,7 @@ export default function AdminOrderDetailPage({ params }) {
                   <div className="min-w-0 flex-1">
                     <div className="font-semibold text-xs sm:text-sm text-white truncate">{item.name}</div>
                     <div className="text-[10px] text-slate-400">
-                      Unit: {money(item.price)} &bull; Qty: {item.quantity || 1}
+                      Unit: {money(item.price)} &bull; Qty: {item.quantity || 1}{item.sku ? ` • SKU ${item.sku}` : ''}
                     </div>
                   </div>
                   <div className="text-xs sm:text-sm font-bold text-white text-right shrink-0">

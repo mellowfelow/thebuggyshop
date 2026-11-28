@@ -108,6 +108,16 @@ const { BRANDS } = await imp('src/config/brands.js');
   /ai-input=no|ai-train=no|search=no/.test(robots) || /^Disallow: \/\s*$/m.test(robots) ? fail('B20b', 'robots.txt blocks AI search, reading or training') : pass('B20b', 'robots.txt allows AI search, reading and training');
 }
 
+// ---------------------------------------------------------------- B21 every product has a price, a photo and a SKU
+{
+  const noPrice = PRODUCTS.filter((p) => !(Number.isInteger(p.price) && p.price > 0));
+  noPrice.length ? fail('B21a', `products without a whole-dollar price: ${noPrice.slice(0, 5).map((p) => p.slug).join(', ')}`) : pass('B21a', `${PRODUCTS.length} products have a price`);
+  const noPhoto = PRODUCTS.filter((p) => !p.images?.length || p.images.some((u) => /placeholder/i.test(u) || !exists(`public${u}`)));
+  noPhoto.length ? fail('B21b', `products with a missing or placeholder photo: ${noPhoto.slice(0, 5).map((p) => p.slug).join(', ')}`) : pass('B21b', 'every product photo exists on disk');
+  const skus = PRODUCTS.map((p) => p.sku);
+  skus.every((s) => typeof s === 'string' && s && s.length <= 50) && new Set(skus).size === skus.length ? pass('B21c', 'every product has a unique SKU (50 characters or fewer)') : fail('B21c', 'missing, duplicate or over-long SKU');
+}
+
 // ---------------------------------------------------------------- B7 taxonomy + product integrity
 {
   const roots = CATEGORY_TREE.filter((c) => !c.parent && c.id !== 'brands');
@@ -175,7 +185,7 @@ const { BRANDS } = await imp('src/config/brands.js');
   const pp = read('app/shop/[category]/[slug]/page.jsx');
   /clampTitle/.test(pp) && /clampDesc/.test(pp) ? pass('B9a', 'product title/description are length-clamped') : fail('B9a', 'product page does not clamp title/description');
   /hasRealRating/.test(pp) ? pass('B9b', 'aggregateRating guarded by hasRealRating') : fail('B9b', 'aggregateRating not guarded');
-  /productSku/.test(pp) ? pass('B9c', 'unique SKU helper used') : fail('B9c', 'SKU helper not used');
+  /"sku": product\.sku/.test(pp) ? pass('B9c', 'product schema uses the catalogue SKU') : fail('B9c', 'product schema does not use product.sku');
   /\.map\(absUrl\)/.test(pp) ? pass('B9d', 'product schema images are absolute') : fail('B9d', 'product schema images are not absolute');
   /DOMAIN/i.test(site.SITE.domain) ? (PROD ? fail('B9e', 'SITE.domain is still the DOMAIN.com placeholder') : warn('W9e', 'SITE.domain is still DOMAIN.com (set the real domain, then rebuild)')) : pass('B9e', `domain set: ${site.SITE.domain}`);
   const hardDomain = codeFiles.filter((f) => /https:\/\/DOMAIN\.com/.test(read(f)));

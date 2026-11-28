@@ -229,6 +229,7 @@ export function orderNotificationEmail(order, customBaseUrl) {
     <tr>
       <td style="padding: 10px 0; border-bottom: 1px solid #E2E8F0; font-size: 14px; color: #0F172A;">
         <strong>${escapeHtml(item.name)}</strong> x ${item.quantity || 1}
+        ${item.sku ? `<div style="font-size: 11px; color: #64748B; font-family: monospace;">SKU ${escapeHtml(item.sku)}</div>` : ''}
       </td>
       <td align="right" style="padding: 10px 0; border-bottom: 1px solid #E2E8F0; font-size: 14px; font-weight: 600; color: #0F172A;">
         ${money(item.price * (item.quantity || 1))}
@@ -317,6 +318,7 @@ export function orderConfirmationEmail(order, customBaseUrl) {
   const itemsList = items.map(item => `
     <li style="margin-bottom: 6px; color: #334155;">
       <strong>${escapeHtml(item.name)}</strong> (x${item.quantity || 1}) &mdash; ${money(item.price * (item.quantity || 1))}
+      ${item.sku ? `<br /><span style="font-size: 11px; color: #64748B; font-family: monospace;">SKU ${escapeHtml(item.sku)}</span>` : ''}
     </li>
   `).join('');
 
@@ -659,17 +661,11 @@ export function paymentConfirmationNotificationEmail(order, note = '', screensho
       <div style="font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; color: #64748B; margin-bottom: 6px;">
         Uploaded Remittance Proof
       </div>
-      ${screenshotUrl.startsWith('data:image/') ? `
+      ${screenshotUrl === 'cid:receipt' ? `
         <div style="margin-top: 8px;">
           <img src="${screenshotUrl}" alt="Remittance Proof" style="max-width: 100%; max-height: 400px; border-radius: 8px; border: 1px solid #CBD5E1;" />
         </div>
-      ` : `
-        <div>
-          <a href="${escapeHtml(screenshotUrl)}" target="_blank" style="color: #0F172A; font-weight: 700; text-decoration: underline;">
-            View Uploaded Remittance Screenshot &rarr;
-          </a>
-        </div>
-      `}
+      ` : ''}
     ` : ''}
 
     ${button(`${baseUrl}/admin/orders/${escapeHtml(ref)}/`, 'Open Order in Admin Portal')}

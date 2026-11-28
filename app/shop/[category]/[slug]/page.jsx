@@ -8,7 +8,7 @@ import { modifiedDate } from '@/lib/pageMeta';
 import { getCategoryBySlug } from '@/src/config/categories';
 import { PRODUCTS, getProductBySlug } from '@/src/config/products';
 import JsonLd from '@/src/components/JsonLd';
-import { absUrl, clampTitle, clampDesc, productSku, hasRealRating, realImages } from '@/lib/seo';
+import { absUrl, clampTitle, clampDesc, hasRealRating, realImages } from '@/lib/seo';
 import ProductDetailClient from './ProductDetailClient';
 import { getBrandBySlug } from '@/src/config/brands';
 
@@ -90,7 +90,7 @@ export default async function ProductPage({ params }) {
         "name": product.name,
         "description": product.description,
         ...(realImages(product).length ? { "image": realImages(product).map(absUrl) } : {}),
-        "sku": productSku(product.slug),
+        "sku": product.sku,
         ...(product.brandName && !/^(various|generic)$/i.test(product.brandName) ? { "brand": { "@type": "Brand", "name": product.brandName } } : {}),
         "offers": {
           "@type": "Offer",

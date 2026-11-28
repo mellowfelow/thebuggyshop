@@ -1,7 +1,8 @@
 // src/components/CartDrawer.jsx
 'use client';
 
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
+import { useStore } from '@/src/components/ClientStoreProvider';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { X, Trash2, Plus, Minus, Truck, ArrowRight, ShieldCheck, ShoppingBag } from 'lucide-react';
@@ -13,6 +14,11 @@ import { BundleOfferModal, BundleNote, offerSeen, markOfferSeen } from '@/src/co
 export default function CartDrawer({ isOpen, onClose, cart, updateQuantity, removeFromCart, clearCart }) {
   const router = useRouter();
   const [offerOpen, setOfferOpen] = useState(false);
+  const { syncCart, cartNotice } = useStore();
+
+  useEffect(() => {
+    if (isOpen) syncCart().catch(() => {});
+  }, [isOpen, syncCart]);
 
   if (!isOpen) return null;
 
@@ -59,7 +65,7 @@ export default function CartDrawer({ isOpen, onClose, cart, updateQuantity, remo
                   ORDER DRAFT &amp; QUOTE
                 </h2>
                 <span className="text-xs text-slate-400 mt-1 block">
-                  {totalCount} {totalCount === 1 ? 'vehicle selected' : 'vehicles selected'}
+                  {totalCount} {totalCount === 1 ? 'item selected' : 'items selected'}
                 </span>
               </div>
             </div>
@@ -96,6 +102,7 @@ export default function CartDrawer({ isOpen, onClose, cart, updateQuantity, remo
               </div>
             ) : (
               <div className="space-y-3">
+                {cartNotice && <p role="status" className="rounded-xl border border-amber-300 bg-amber-50 px-3.5 py-3 text-xs text-amber-900">{cartNotice}</p>}
                 <BundleNote totals={totals} onNavigate={onClose} />
                 {cart.map((item) => (
                   <div
@@ -168,7 +175,7 @@ export default function CartDrawer({ isOpen, onClose, cart, updateQuantity, remo
               
               <div className="space-y-2 text-xs">
                 <div className="flex items-center justify-between text-slate-600">
-                  <span>Subtotal ({totalCount} items):</span>
+                  <span>Subtotal ({totalCount} {totalCount === 1 ? 'item' : 'items'}):</span>
                   <span className="font-bold text-slate-900">${subtotal.toLocaleString('en-AU')} AUD</span>
                 </div>
 

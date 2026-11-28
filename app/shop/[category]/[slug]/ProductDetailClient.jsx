@@ -155,6 +155,10 @@ export default function ProductDetailClient({ product, relatedProducts, brandHre
               </p>
             )}
 
+            <p className="text-[11px] text-[#4A5D53]">
+              SKU: <span className="font-mono font-bold break-all">{product.sku}</span>
+            </p>
+
             <p className="text-sm text-[#4A5D53] leading-relaxed">
               {product.shortDescription}
             </p>

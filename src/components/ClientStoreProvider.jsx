@@ -66,6 +66,19 @@ function subscribeCompare(callback) {
   };
 }
 
+const MAX_QUANTITY = 99; // the order API applies the same cap
+const clampQuantity = (q) => Math.min(MAX_QUANTITY, Math.max(1, Math.floor(Number(q)) || 1));
+const cartLine = (product, quantity) => ({
+  slug: product.slug,
+  sku: product.sku,
+  name: product.name,
+  price: product.price,
+  category: product.category,
+  subcategory: product.subcategory,
+  image: product.images[0],
+  quantity: clampQuantity(quantity),
+});
+
 let cachedCartRaw = null;
 let cachedCartParsed = [];
 
@@ -74,8 +87,14 @@ function getCartSnapshot() {
   try {
     const raw = localStorage.getItem(SITE.cartKey || 'mm-cart') || '[]';
     if (raw !== cachedCartRaw) {
+      // Anything that is not a well-formed cart line is dropped, so bad saved data cannot crash the site.
+      const parsed = JSON.parse(raw);
+      cachedCartParsed = Array.isArray(parsed)
+        ? parsed
+            .filter((i) => i && typeof i.slug === 'string' && typeof i.name === 'string' && typeof i.image === 'string' && Number.isFinite(i.price))
+            .map((i) => ({ ...i, quantity: clampQuantity(i.quantity) }))
+        : [];
       cachedCartRaw = raw;
-      cachedCartParsed = JSON.parse(raw);
     }
     return cachedCartParsed;
   } catch {
@@ -109,6 +128,7 @@ export default function ClientStoreProvider({ children }) {
   const cart = useSyncExternalStore(subscribeCart, getCartSnapshot, getServerSnapshot);
   const comparedProducts = useSyncExternalStore(subscribeCompare, getCompareSnapshot, getServerSnapshot);
   const [isCartOpen, setIsCartOpen] = useState(false);
+  const [cartNotice, setCartNotice] = useState('');
 
   const saveCartToStorage = useCallback((newCart) => {
     if (typeof window !== 'undefined') {
@@ -138,21 +158,10 @@ export default function ClientStoreProvider({ children }) {
     let updatedCart;
     if (existing) {
       updatedCart = currentCart.map((item) =>
-        item.slug === product.slug ? { ...item, quantity: item.quantity + quantity } : item
+        item.slug === product.slug ? cartLine(product, item.quantity + quantity) : item
       );
     } else {
-      updatedCart = [
-        ...currentCart,
-        {
-          slug: product.slug,
-          name: product.name,
-          price: product.price,
-          category: product.category,
-          subcategory: product.subcategory,
-          image: product.images[0],
-          quantity,
-        },
-      ];
+      updatedCart = [...currentCart, cartLine(product, quantity)];
     }
     saveCartToStorage(updatedCart);
     setIsCartOpen(true);
@@ -165,7 +174,7 @@ export default function ClientStoreProvider({ children }) {
       saveCartToStorage(updated);
       return;
     }
-    const updated = currentCart.map((item) => (item.slug === slug ? { ...item, quantity: newQty } : item));
+    const updated = currentCart.map((item) => (item.slug === slug ? { ...item, quantity: clampQuantity(newQty) } : item));
     saveCartToStorage(updated);
   }, [saveCartToStorage]);
 
@@ -175,7 +184,28 @@ export default function ClientStoreProvider({ children }) {
     saveCartToStorage(updated);
   }, [saveCartToStorage]);
 
+  // A saved cart can be weeks old. Before the customer sees a total, re-read price, name, photo and SKU
+  // from the catalogue and drop anything no longer sold: the order API always charges the current price.
+  const syncCart = useCallback(async () => {
+    if (!getCartSnapshot().length) return;
+    const { PRODUCTS } = await import('@/src/config/products');
+    const bySlug = new Map(PRODUCTS.map((p) => [p.slug, p]));
+    const current = getCartSnapshot();
+    const next = current.filter((i) => bySlug.has(i.slug)).map((i) => cartLine(bySlug.get(i.slug), i.quantity));
+    if (JSON.stringify(next) === JSON.stringify(current)) return;
+    const removed = current.length - next.length;
+    const repriced = next.some((n) => current.find((c) => c.slug === n.slug).price !== n.price);
+    saveCartToStorage(next);
+    if (removed || repriced) {
+      setCartNotice([
+        removed ? 'An item that is no longer available was removed from your cart.' : '',
+        repriced ? 'Prices in your cart were updated to the current price.' : '',
+      ].filter(Boolean).join(' '));
+    }
+  }, [saveCartToStorage]);
+
   const clearCart = useCallback(() => {
+    setCartNotice('');
     saveCartToStorage([]);
   }, [saveCartToStorage]);
 
@@ -203,6 +233,8 @@ export default function ClientStoreProvider({ children }) {
         updateQuantity,
         removeFromCart,
         clearCart,
+        syncCart,
+        cartNotice,
         openCart: () => setIsCartOpen(true),
         closeCart: () => setIsCartOpen(false),
         comparedProducts,

@@ -5,6 +5,12 @@ export default function StatusBadge({ status, type = 'order' }) {
 
   if (type === 'order') {
     switch (s) {
+      case 'receipt_submitted':
+        return (
+          <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-orange-100 text-orange-800 border border-orange-300">
+            Receipt In: Verify
+          </span>
+        );
       case 'payment_confirmed':
         return (
           <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-emerald-100 text-emerald-800 border border-emerald-200">

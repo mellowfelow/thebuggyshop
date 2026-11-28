@@ -37,24 +37,44 @@ function ConfirmPaymentContent() {
       setError('Please upload a valid image (JPG, PNG, WebP, or HEIC).');
       return;
     }
-    if (file.size > 8 * 1024 * 1024) {
-      setError('Image file size must be under 8MB.');
+    if (file.size > 20 * 1024 * 1024) {
+      setError('Image file size must be under 20MB.');
       return;
     }
 
     setError('');
-    setReceiptFileName(file.name);
-    const sizeInMb = (file.size / (1024 * 1024)).toFixed(2);
-    setReceiptFileSize(`${sizeInMb} MB`);
 
-    const reader = new FileReader();
-    reader.onload = (e) => {
-      setReceiptImage(e.target?.result);
+    // Phone photos are several MB, more than the server accepts: resize to a readable JPEG first.
+    const url = URL.createObjectURL(file);
+    const img = new window.Image();
+    img.onload = () => {
+      let data = '';
+      for (const [edge, quality] of [[1600, 0.82], [1400, 0.72], [1100, 0.65], [900, 0.55]]) {
+        const scale = Math.min(1, edge / Math.max(img.width, img.height));
+        const canvas = document.createElement('canvas');
+        canvas.width = Math.round(img.width * scale);
+        canvas.height = Math.round(img.height * scale);
+        const ctx = canvas.getContext('2d');
+        ctx.fillStyle = '#ffffff';
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+        ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+        data = canvas.toDataURL('image/jpeg', quality);
+        if (data.length <= 850_000) break;
+      }
+      URL.revokeObjectURL(url);
+      if (data.length > 850_000) {
+        setError('That image is too detailed to upload. Please send a screenshot instead, or WhatsApp it to us.');
+        return;
+      }
+      setReceiptImage(data);
+      setReceiptFileName(file.name);
+      setReceiptFileSize(`${Math.round((data.length * 3) / 4 / 1024)} KB`);
     };
-    reader.onerror = () => {
-      setError('Failed to read image file from your device.');
+    img.onerror = () => {
+      URL.revokeObjectURL(url);
+      setError('Your browser could not read that image. Please upload a JPG or PNG screenshot instead.');
     };
-    reader.readAsDataURL(file);
+    img.src = url;
   };
 
   const handleFileChange = (e) => {
@@ -93,7 +113,7 @@ function ConfirmPaymentContent() {
         }),
       });
 
-      const json = await res.json();
+      const json = await res.json().catch(() => ({}));
       if (!res.ok) {
         setError(json.error || 'Failed to submit payment confirmation.');
         return;
@@ -197,7 +217,7 @@ function ConfirmPaymentContent() {
                   Tap to choose receipt from gallery or camera
                 </div>
                 <p className="text-xs text-slate-500 mt-1">
-                  Supports JPG, PNG, WebP, HEIC &bull; Max 8MB
+                  JPG, PNG or WebP &bull; Large photos are resized for you
                 </p>
                 <span className="mt-3.5 inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-white border border-slate-200 text-xs font-semibold text-slate-700 shadow-2xs group-hover:bg-[#C5A880] group-hover:text-slate-950 group-hover:border-[#C5A880] transition-all">
                   <Upload className="w-3.5 h-3.5" />
