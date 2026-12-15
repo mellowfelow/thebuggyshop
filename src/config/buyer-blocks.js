@@ -48,7 +48,7 @@ export const BUYER_BLOCKS = {
     h2: 'Farm buggy for sale: electric and petrol options',
     paras: [
       `Our ${farm.n} farm buggies for sale run from ${money(farm.min)} to ${money(farm.max)}, in electric and petrol models for paddocks, tracks and property work. Compare drive type, seats and specifications on each product page before you order.`,
-      `We deliver to farms in Queensland, NSW, Victoria and every other state, with freight priced at checkout, and prices include GST. Call 0480 811 308 if you want help matching a farm buggy to your property.`,
+      `We deliver to farms in Queensland, NSW, Victoria and every other state, with freight priced at checkout, and prices include GST. Call 0480 812 034 if you want help matching a farm buggy to your property.`,
     ],
     links: [{ href: '/shop/side-by-side/', label: 'Side by side buggies' }, { href: '/blog/side-by-side-vs-quad-bike-australia/', label: 'Side by side vs quad bike' }],
   },

@@ -86,7 +86,7 @@ A longer warranty on a higher-priced lithium pack can work out cheaper per year 
 
 ## Converting a cart to lithium
 
-If your cart has a lead-acid set, a conversion kit can swap it for lithium. Our ${pl('voltrac-flex-lithium-conversion-kit-e-z-go-rxv-club-car-48v')} fits E-Z-GO RXV and Club Car 48V carts and is ${price('voltrac-flex-lithium-conversion-kit-e-z-go-rxv-club-car-48v')}. Confirm your cart and charger before you order, and call 0480 811 308 if you are unsure.
+If your cart has a lead-acid set, a conversion kit can swap it for lithium. Our ${pl('voltrac-flex-lithium-conversion-kit-e-z-go-rxv-club-car-48v')} fits E-Z-GO RXV and Club Car 48V carts and is ${price('voltrac-flex-lithium-conversion-kit-e-z-go-rxv-club-car-48v')}. Confirm your cart and charger before you order, and call 0480 812 034 if you are unsure.
 
 ## Charging and care after a replacement
 
@@ -111,7 +111,7 @@ ${table(['Battery', 'Chemistry', 'Price'], byPrice(inSub('batteries', 'lithium')
 2. Use the charger made for its chemistry.
 3. Check the connector is seated and the buggy powers up.
 4. Keep spare packs charged and stored indoors.
-5. Contact us if the buggy does not run as it did: call 0480 811 308.
+5. Contact us if the buggy does not run as it did: call 0480 812 034.
 `,
 
   'golf-buggy-repairs-servicing-guide-australia': `

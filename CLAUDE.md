@@ -46,7 +46,7 @@ Never hand-edit generated files (`llms.txt`, `.well-known/*`, `vercel.json`) —
 ## Brand Authority Facts
 - Founded: 2004, Queensland, Australia (20+ Years continuous trading).
 - HQ: QLD, Australia.
-- Phone & WhatsApp: +61 480 811 308 (Display: 0480 811 308).
+- Phone & WhatsApp: +61 480 812 034 (Display: 0480 812 034).
 - Payment: PayID, Bank Transfer (EFT), Commercial Chattel Invoice, 10% Crypto rebate (BTC/USDT).
 - Shipping: Dispatched from Brisbane 4000. Freight is calculated at checkout from the delivery postcode and the order (rates in `src/config/freight.js`, maths in `lib/freight.js`, sources in `docs/FREIGHT.md`).
 No invented statistics, awards, press, or named clients. Ever.

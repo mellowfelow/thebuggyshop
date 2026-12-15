@@ -43,7 +43,7 @@ Practising at home with a net and mat helps, and a lesson or two will set good h
 
 ## Buying online with confidence
 
-Check the delivery time and cost, look at the returns policy, and make sure you can ask questions before you order. You can read our [returns](/returns/) and [shipping](/shipping/) pages, or call 0480 811 308 and talk to us first.
+Check the delivery time and cost, look at the returns policy, and make sure you can ask questions before you order. You can read our [returns](/returns/) and [shipping](/shipping/) pages, or call 0480 812 034 and talk to us first.
 `,
 
   'junior-golf-clubs-kids-golf-sets-by-age': `

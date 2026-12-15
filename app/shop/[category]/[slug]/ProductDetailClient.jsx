@@ -222,7 +222,7 @@ export default function ProductDetailClient({ product, relatedProducts, brandHre
                 className="w-full py-3.5 px-6 rounded-xl bg-[#0E2A1E] hover:bg-[#163E2D] text-[#C5A265] font-black text-xs uppercase tracking-wider flex items-center justify-center gap-2 shadow-xs transition-colors text-center border border-[#C5A265]/40 cursor-pointer"
               >
                 <MessageCircle className="w-4 h-4" />
-                <span>Instant WhatsApp Inquiry (+61 480 811 308)</span>
+                <span>Instant WhatsApp Inquiry (+61 480 812 034)</span>
               </a>
             </div>
           </div>

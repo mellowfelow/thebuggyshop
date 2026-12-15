@@ -115,7 +115,7 @@ Each product page shows the top speed and compliance wording for that model. Ple
 - **New South Wales:** Transport for NSW.
 - **Victoria:** VicRoads.
 
-These authorities set the current requirements. If you would like to talk through a specific cart, our [electric golf cart guide](/blog/electric-golf-carts-australia-guide/) covers the range, and our sales desk is on 0480 811 308.
+These authorities set the current requirements. If you would like to talk through a specific cart, our [electric golf cart guide](/blog/electric-golf-carts-australia-guide/) covers the range, and our sales desk is on 0480 812 034.
 `,
 
   'lifepo4-vs-lead-acid-battery-lifespan-australian-climate': `
@@ -159,7 +159,7 @@ Our ${pl('voltrac-flex-lithium-conversion-kit-e-z-go-rxv-club-car-48v')} is ${pr
 - The buggy cuts out under load even when the pack shows charge.
 - The case is swollen, hot, damaged or smells unusual: stop using it and contact us.
 
-Do not open a lithium pack or charge a damaged one. If you are unsure, call 0480 811 308.
+Do not open a lithium pack or charge a damaged one. If you are unsure, call 0480 812 034.
 
 ## Common mistakes with lithium batteries
 

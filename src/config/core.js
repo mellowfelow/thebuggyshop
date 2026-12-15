@@ -36,10 +36,10 @@ export const ENTITY = {
 
 export const CONTACT = {
   email: 'sales@thebuggyshoppty.com.au', // entity encoded where displayed
-  phone: '+61 480 811 308',
-  phoneDisplay: '0480 811 308',
-  whatsapp: '+61480811308',
-  whatsappDisplay: '+61 480 811 308',
+  phone: '+61 480 812 034',
+  phoneDisplay: '0480 812 034',
+  whatsapp: '+61480812034',
+  whatsappDisplay: '+61 480 812 034',
   address: 'Queensland Distribution Centre',
   hq: 'Queensland, Australia',
   country: 'Australia',
@@ -84,7 +84,7 @@ export const REPLY = {
   orderPrefix: 'TBS',
   headerTagline: 'Australia\'s Premier Golf Buggy & Luxury All-Terrain Cart Specialists',
   dispatchLine: 'Hydraulic tail-lift freight directly to your property gate or clubhouse nationwide.',
-  channels: { email: 'sales@thebuggyshoppty.com.au', whatsapp: '+61480811308' },
+  channels: { email: 'sales@thebuggyshoppty.com.au', whatsapp: '+61480812034' },
   paymentMethods: [
     {
       id: 'bank-transfer',
@@ -121,8 +121,8 @@ export const REPLY = {
 
 export const CHAT = {
   channels: [
-    { type: 'whatsapp', value: '+61480811308', label: 'WhatsApp Dispatch & Sales' },
-    { type: 'phone', value: '+61480811308', label: 'Call 0480 811 308' },
+    { type: 'whatsapp', value: '+61480812034', label: 'WhatsApp Dispatch & Sales' },
+    { type: 'phone', value: '+61480812034', label: 'Call 0480 812 034' },
     { type: 'email', value: 'sales&#64;thebuggyshoppty.com.au', label: 'Email Order Desk' }
   ]
 }

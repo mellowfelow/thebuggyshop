@@ -24,7 +24,7 @@ _43 words. Links to /shop/lithium/. Source keyword: golf buggy battery lithium._
 ## Parts & Repairs
 
 **Q: Where can I buy golf buggy parts in Australia?** ⭐ speakable
-A: Our parts range covers wheels, tyres, motors, controllers and trim for MGI, Clicgear, Stinger and aftermarket buggies, from $12 to $350 for drive and electrical parts. Browse golf buggy parts, or contact us on 0480 811 308 for a part you cannot find.
+A: Our parts range covers wheels, tyres, motors, controllers and trim for MGI, Clicgear, Stinger and aftermarket buggies, from $12 to $350 for drive and electrical parts. Browse golf buggy parts, or contact us on 0480 812 034 for a part you cannot find.
 _43 words. Links to /shop/parts/. Source keyword: golf buggy parts._
 
 **Q: Why will my golf cart not turn on?**

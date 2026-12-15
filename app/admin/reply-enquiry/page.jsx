@@ -40,7 +40,7 @@ function ReplyEnquiryContent() {
         setEnquiry(data.enquiry);
 
         // Pre-fill a professional Australian greeting & acknowledgement
-        const defaultReply = `G'day ${data.enquiry.name || ''},\n\nThank you for reaching out to The Buggy Shop regarding ${data.enquiry.subject || 'our luxury golf buggies'}.\n\n\n\nKind regards,\nSales & Dispatch Desk\nThe Buggy Shop (Australia)\nPhone: 0480 811 308`;
+        const defaultReply = `G'day ${data.enquiry.name || ''},\n\nThank you for reaching out to The Buggy Shop regarding ${data.enquiry.subject || 'our luxury golf buggies'}.\n\n\n\nKind regards,\nSales & Dispatch Desk\nThe Buggy Shop (Australia)\nPhone: 0480 812 034`;
         setReplyText(defaultReply);
       } catch {
         setError('Error loading enquiry.');
@@ -249,7 +249,7 @@ function ReplyEnquiryContent() {
 
               {/* Footer */}
               <div className="bg-slate-50 p-3.5 border-t border-slate-200 text-center text-[10px] text-slate-500">
-                {SITE.name} &bull; {SITE.domain} &bull; 0480 811 308
+                {SITE.name} &bull; {SITE.domain} &bull; 0480 812 034
               </div>
 
             </div>

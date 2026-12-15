@@ -129,7 +129,7 @@ function shell({ eyebrow, title, meta, body }) {
                 Queensland &bull; Dispatching Australia-Wide
               </p>
               <p style="margin: 0; color: #94A3B8;">
-                Phone: ${escapeHtml(CONTACT.phoneDisplay || '0480 811 308')} &bull; Email: ${escapeHtml(CONTACT.email || 'sales@thebuggyshoppty.com.au')}
+                Phone: ${escapeHtml(CONTACT.phoneDisplay || '0480 812 034')} &bull; Email: ${escapeHtml(CONTACT.email || 'sales@thebuggyshoppty.com.au')}
               </p>
               <p style="margin: 8px 0 0 0; font-size: 11px; color: #CBD5E1;">
                 &copy; ${currentYear} ${escapeHtml(SITE.name)}. All rights reserved.
@@ -423,7 +423,7 @@ export function orderConfirmationEmail(order, customBaseUrl) {
     ${paymentExplanation}
 
     <p style="color: #64748B; font-size: 13px; margin: 0;">
-      Please keep your order reference <strong>${escapeHtml(ref)}</strong> handy for all correspondence. If you have any urgent dispatch requirements, feel free to call our direct technical desk at <strong>${escapeHtml(CONTACT.phoneDisplay || '0480 811 308')}</strong>.
+      Please keep your order reference <strong>${escapeHtml(ref)}</strong> handy for all correspondence. If you have any urgent dispatch requirements, feel free to call our direct technical desk at <strong>${escapeHtml(CONTACT.phoneDisplay || '0480 812 034')}</strong>.
     </p>
   `;
 
@@ -608,7 +608,7 @@ export function enquiryReplyEmail({ enquiry, replyMessage, adminName = 'The Bugg
     <p style="margin: 24px 0 0 0; color: #334155; font-size: 14px;">
       Warm regards,<br>
       <strong>${escapeHtml(adminName)}</strong><br>
-      <span style="color: #64748B; font-size: 12px;">${escapeHtml(SITE.name)} &bull; ${escapeHtml(CONTACT.phoneDisplay || '0480 811 308')}</span>
+      <span style="color: #64748B; font-size: 12px;">${escapeHtml(SITE.name)} &bull; ${escapeHtml(CONTACT.phoneDisplay || '0480 812 034')}</span>
     </p>
 
     ${divider()}

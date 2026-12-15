@@ -31,7 +31,7 @@
         inputSchema: { type: "object", properties: { message: { type: "string" } } },
         execute: async ({ message }) => {
           const greeting = "*Website: The Buggy Shop* (thebuggyshoppty.com.au)\n\n";
-          const url = `https://wa.me/61480811308?text=${encodeURIComponent(greeting + (message || ''))}`;
+          const url = `https://wa.me/61480812034?text=${encodeURIComponent(greeting + (message || ''))}`;
           window.open(url, '_blank');
           return { url };
         }

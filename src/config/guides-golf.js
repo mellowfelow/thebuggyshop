@@ -45,7 +45,7 @@ A common set-up is a pitching wedge, a gap wedge and a sand wedge, with a lob we
 
 ## Our golf wedge
 
-We stock a ${pl('golf-wedge')} at ${price('golf-wedge')}. See our [golf wedges and putters](/shop/wedges-and-putters/), read about [what golf clubs you need](/blog/what-golf-clubs-do-you-need-full-set-explained/) and [how to choose an iron set](/blog/how-to-choose-an-iron-set/), or browse every [golf club set](/shop/complete-sets/). Questions? Call 0480 811 308.
+We stock a ${pl('golf-wedge')} at ${price('golf-wedge')}. See our [golf wedges and putters](/shop/wedges-and-putters/), read about [what golf clubs you need](/blog/what-golf-clubs-do-you-need-full-set-explained/) and [how to choose an iron set](/blog/how-to-choose-an-iron-set/), or browse every [golf club set](/shop/complete-sets/). Questions? Call 0480 812 034.
 `;
 
 // ------------------------------------------------------------------ 9. putters
@@ -83,7 +83,7 @@ Most putters have a few degrees of loft, usually 3 to 4. The length should let y
 
 ## Our putter
 
-We stock a ${pl('golf-putter')} at ${price('golf-putter')}. Practice at home with a ${pl('golf-putting-mat')} at ${price('golf-putting-mat')}. See our [golf putters and wedges](/shop/wedges-and-putters/), our [complete golf club sets](/shop/complete-sets/) and our guide to [junior golf clubs](/blog/junior-golf-clubs-kids-golf-sets-by-age/) for children's putters. Call 0480 811 308 for help.
+We stock a ${pl('golf-putter')} at ${price('golf-putter')}. Practice at home with a ${pl('golf-putting-mat')} at ${price('golf-putting-mat')}. See our [golf putters and wedges](/shop/wedges-and-putters/), our [complete golf club sets](/shop/complete-sets/) and our guide to [junior golf clubs](/blog/junior-golf-clubs-kids-golf-sets-by-age/) for children's putters. Call 0480 812 034 for help.
 `;
 
 // ------------------------------------------------------------------ 10. what clubs do you need
@@ -126,7 +126,7 @@ ${table(['Set', 'Price'], [
   [pl('ladies-complete-golf-club-set'), price('ladies-complete-golf-club-set')],
 ])}
 
-Browse every [golf club set](/shop/complete-sets/), read our guide to the [best golf club sets for beginners](/blog/best-golf-club-sets-for-beginners-australia/), or see all [golf clubs for sale](/shop/golf-clubs/). Call 0480 811 308 to talk it through.
+Browse every [golf club set](/shop/complete-sets/), read our guide to the [best golf club sets for beginners](/blog/best-golf-club-sets-for-beginners-australia/), or see all [golf clubs for sale](/shop/golf-clubs/). Call 0480 812 034 to talk it through.
 `;
 
 // ------------------------------------------------------------------ 11. beginner sets
@@ -172,7 +172,7 @@ Replace individual clubs when you are hitting consistently and can feel what is 
 3. Delivery and returns terms. See our [returns](/returns/) and [shipping](/shipping/) pages.
 4. Spend the difference on lessons rather than premium clubs.
 
-For a short guide to what the clubs do, see [what golf clubs you need](/blog/what-golf-clubs-do-you-need-full-set-explained/). Call 0480 811 308 for help.
+For a short guide to what the clubs do, see [what golf clubs you need](/blog/what-golf-clubs-do-you-need-full-set-explained/). Call 0480 812 034 for help.
 `;
 
 // ------------------------------------------------------------------ 12. junior golf clubs
@@ -206,7 +206,7 @@ When a teenager grows, the next step is a short adult set or a youth set sized t
 3. Ask us about sizing before you order if you are unsure.
 4. Look at the [complete golf club sets](/shop/complete-sets/) or all [golf clubs](/shop/golf-clubs/).
 
-Call 0480 811 308 and we can help match a set to your child.
+Call 0480 812 034 and we can help match a set to your child.
 `;
 
 // ------------------------------------------------------------------ 13. ladies golf clubs
@@ -238,7 +238,7 @@ Look for a set that includes everything you need to play: driver, fairway wood o
 
 ## Our Ladies' Complete Golf Club Set
 
-The ${pl('ladies-complete-golf-club-set')} is ${price('ladies-complete-golf-club-set')}. See it among our [golf club sets](/shop/complete-sets/). For other women's golf gear, read our guide to [choosing a golf bag](/blog/golf-bag-and-cart-how-to-choose-stand-cart-carry/), and for the basics see [what golf clubs you need](/blog/what-golf-clubs-do-you-need-full-set-explained/). Call 0480 811 308 with questions.
+The ${pl('ladies-complete-golf-club-set')} is ${price('ladies-complete-golf-club-set')}. See it among our [golf club sets](/shop/complete-sets/). For other women's golf gear, read our guide to [choosing a golf bag](/blog/golf-bag-and-cart-how-to-choose-stand-cart-carry/), and for the basics see [what golf clubs you need](/blog/what-golf-clubs-do-you-need-full-set-explained/). Call 0480 812 034 with questions.
 `;
 
 // ------------------------------------------------------------------ 14. golf bag and cart
@@ -271,7 +271,7 @@ Bags come in men's and women's styles with different colours and trim. Black is 
 
 ## Bag accessories for a buggy
 
-Protect your gear and your buggy with a ${pl('golf-buggy-travel-storage-cover-and-wheel-bags')} at ${price('golf-buggy-travel-storage-cover-and-wheel-bags')} or a ${pl('sand-wet-weather-tyres-and-bag-rain-cover')} at ${price('sand-wet-weather-tyres-and-bag-rain-cover')}. See our [golf bags](/shop/bags/), [covers and wheel bags](/shop/covers-and-bags/) and [golf buggy accessories](/shop/accessories/). If you are shopping for a buggy as well, see our [push golf buggies](/shop/push-pull-golf-buggies/). Call 0480 811 308 for help.
+Protect your gear and your buggy with a ${pl('golf-buggy-travel-storage-cover-and-wheel-bags')} at ${price('golf-buggy-travel-storage-cover-and-wheel-bags')} or a ${pl('sand-wet-weather-tyres-and-bag-rain-cover')} at ${price('sand-wet-weather-tyres-and-bag-rain-cover')}. See our [golf bags](/shop/bags/), [covers and wheel bags](/shop/covers-and-bags/) and [golf buggy accessories](/shop/accessories/). If you are shopping for a buggy as well, see our [push golf buggies](/shop/push-pull-golf-buggies/). Call 0480 812 034 for help.
 `;
 
 // ------------------------------------------------------------------ 15. rangefinder vs GPS watch
@@ -318,7 +318,7 @@ Browse our [golf rangefinders and GPS watches](/shop/rangefinders-gps/), or see 
 
 ## Tournament and club rules
 
-Distance-measuring devices are widely allowed, but devices that measure slope are often not allowed in competitions. Check your club's or event's local rules before you play a tournament round. Call 0480 811 308 and tell us how you play, and we will help you choose.
+Distance-measuring devices are widely allowed, but devices that measure slope are often not allowed in competitions. Check your club's or event's local rules before you play a tournament round. Call 0480 812 034 and tell us how you play, and we will help you choose.
 `;
 
 // ------------------------------------------------------------------ 16. driver
@@ -353,7 +353,7 @@ A driver is for the tee on long holes. A fairway wood has a smaller head and mor
 
 ## Our driver
 
-We stock a ${pl('golf-driver')} at ${price('golf-driver')}. See our [golf drivers and iron sets](/shop/woods-and-irons/) and our guide to [choosing an iron set](/blog/how-to-choose-an-iron-set/). Call 0480 811 308 if you want help.
+We stock a ${pl('golf-driver')} at ${price('golf-driver')}. See our [golf drivers and iron sets](/shop/woods-and-irons/) and our guide to [choosing an iron set](/blog/how-to-choose-an-iron-set/). Call 0480 812 034 if you want help.
 `;
 
 // ------------------------------------------------------------------ 17. iron set
@@ -390,7 +390,7 @@ Iron length, lie angle and shaft flex all affect how the ball flies. A fitting s
 
 ## Where to go next
 
-See our [golf drivers and iron sets](/shop/woods-and-irons/), read about [how to choose a golf driver](/blog/how-to-choose-a-golf-driver/), and see [what golf clubs you need](/blog/what-golf-clubs-do-you-need-full-set-explained/). Call 0480 811 308 to talk through a set.
+See our [golf drivers and iron sets](/shop/woods-and-irons/), read about [how to choose a golf driver](/blog/how-to-choose-a-golf-driver/), and see [what golf clubs you need](/blog/what-golf-clubs-do-you-need-full-set-explained/). Call 0480 812 034 to talk through a set.
 `;
 
 export const GUIDES_GOLF = [
