@@ -756,6 +756,96 @@
       "type": "Blog",
       "primary": "fit a golf buggy in a car",
       "secondary": []
+    },
+    {
+      "url": "/blog/golf-irons-explained-3-iron-to-9-iron/",
+      "type": "Blog",
+      "primary": "iron in golf",
+      "secondary": ["3 iron golf club", "9 iron golf club", "4 iron golf club", "iron golf club"]
+    },
+    {
+      "url": "/blog/golf-sticks-and-golf-bats-explained/",
+      "type": "Blog",
+      "primary": "golf sticks",
+      "secondary": ["best golf sticks", "types of golf sticks"]
+    },
+    {
+      "url": "/blog/mens-golf-club-sets-guide/",
+      "type": "Blog",
+      "primary": "mens golf set",
+      "secondary": ["golf kits for men", "mens golf clubs full set"]
+    },
+    {
+      "url": "/blog/small-lightweight-golf-bags-guide/",
+      "type": "Blog",
+      "primary": "miniature golf bag",
+      "secondary": ["golf bag small", "golf caddy bag"]
+    },
+    {
+      "url": "/blog/adjustable-golf-club-settings-explained/",
+      "type": "Blog",
+      "primary": "golf club settings",
+      "secondary": []
+    },
+    {
+      "url": "/blog/putter-fitting-guide-length-lie-loft/",
+      "type": "Blog",
+      "primary": "fitted for a putter",
+      "secondary": ["putter fitting"]
+    },
+    {
+      "url": "/blog/custom-golf-buggy-upgrades-guide/",
+      "type": "Blog",
+      "primary": "custom golf buggy",
+      "secondary": []
+    },
+    {
+      "url": "/blog/golf-buggy-insurance-australia/",
+      "type": "Blog",
+      "primary": "golf buggy insurance",
+      "secondary": []
+    },
+    {
+      "url": "/blog/petrol-vs-electric-golf-buggy/",
+      "type": "Blog",
+      "primary": "petrol golf buggy",
+      "secondary": []
+    },
+    {
+      "url": "/blog/golf-cart-brands-australia-compared/",
+      "type": "Blog",
+      "primary": "golf cart brands",
+      "secondary": []
+    },
+    {
+      "url": "/blog/push-vs-electric-golf-buggy/",
+      "type": "Blog",
+      "primary": "push vs electric golf buggy",
+      "secondary": []
+    },
+    {
+      "url": "/blog/how-to-fold-and-transport-golf-buggy/",
+      "type": "Blog",
+      "primary": "folding golf buggy",
+      "secondary": []
+    },
+    {
+      "url": "/blog/golf-cart-seats-2-4-6-guide/",
+      "type": "Blog",
+      "primary": "golf cart",
+      "secondary": ["golf cart size", "golf cart seats"]
+    },
+    {
+      "url": "/blog/charging-golf-buggy-battery-guide/",
+      "type": "Blog",
+      "primary": "golf buggy charger",
+      "secondary": ["golf buggy battery charging"]
+    },
+    {
+      "url": "/blog/electric-utility-carts-farms-resorts/",
+      "type": "Blog",
+      "primary": "electric utility cart",
+      "secondary": []
     }
   ]
 }
