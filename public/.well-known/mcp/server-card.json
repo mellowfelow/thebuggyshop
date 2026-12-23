@@ -51,7 +51,7 @@
       },
       {
         "name": "list_categories",
-        "description": "List all buggy vehicle categories (Estate Cruisers, Farm Utility, Outback Adventure)",
+        "description": "List all product categories (Electric Golf Buggies, Push/Pull Golf Buggies, Luxury Golf Carts, Off-Road Buggies, Kids Buggies, Batteries, Parts, Accessories, Used Golf Buggies)",
         "inputSchema": {
           "type": "object",
           "properties": {}

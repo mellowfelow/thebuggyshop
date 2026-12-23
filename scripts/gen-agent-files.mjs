@@ -203,12 +203,12 @@ const agentSkills = {
   "url": baseUrl,
   "description": SITE.tagline,
   "skills": [
-    { "name": "search-products", "type": "commerce", "description": "Search Australian luxury all-terrain & farm utility buggies by keyword, category, or price", "url": `${baseUrl}/api/mcp/`, "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855" },
-    { "name": "browse-catalog", "type": "navigation", "description": "Browse the complete electric buggy catalog with LiFePO4 battery specifications", "url": `${baseUrl}/shop/`, "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855" },
-    { "name": "order-draft", "type": "commerce", "description": "Create a prefilled order draft URL. Human customer completes transaction via WhatsApp.", "url": `${baseUrl}/api/mcp/`, "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855" },
-    { "name": "compare-models", "type": "commerce", "description": "Compare engineering specifications, payload capacities, and terrain ratings", "url": `${baseUrl}/compare/`, "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855" },
-    { "name": "product-education", "type": "content", "description": "Educational articles on QLD/NSW/VIC conditional road rego and LiFePO4 battery care", "url": `${baseUrl}/blog/`, "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855" },
-    { "name": "contact", "type": "support", "description": "Contact The Buggy Shop Queensland dispatch and sales desk", "url": `${baseUrl}/contact/`, "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855" }
+    { "name": "search-products", "type": "commerce", "description": "Search Australian luxury all-terrain & farm utility buggies by keyword, category, or price", "url": `${baseUrl}/api/mcp/`, "sha256": "f4357cbcc7ed1ee8faa99a6886657e3241e572b454feb9ba0d2540634367e539" },
+    { "name": "browse-catalog", "type": "navigation", "description": "Browse the complete electric buggy catalog with LiFePO4 battery specifications", "url": `${baseUrl}/shop/`, "sha256": "c1809c651f8ceedf0a93792b81238e8b121ba7f9bbe4167d5b296c3d4344cafb" },
+    { "name": "order-draft", "type": "commerce", "description": "Create a prefilled order draft URL. Human customer completes transaction via WhatsApp.", "url": `${baseUrl}/api/mcp/`, "sha256": "cea24753bd7a813d934c29b153fe556d994142be3e34414181896c93c3bf18aa" },
+    { "name": "compare-models", "type": "commerce", "description": "Compare engineering specifications, payload capacities, and terrain ratings", "url": `${baseUrl}/compare/`, "sha256": "8c0964352751714881b124f8f6e53d05c078b12cdad65de8bcf32f628c5a510f" },
+    { "name": "product-education", "type": "content", "description": "Educational articles on QLD/NSW/VIC conditional road rego and LiFePO4 battery care", "url": `${baseUrl}/blog/`, "sha256": "416c7c0d6b39e639efd8769c1edfb56c65285959f8e1daa0d55aceed09dcc730" },
+    { "name": "contact", "type": "support", "description": "Contact The Buggy Shop Queensland dispatch and sales desk", "url": `${baseUrl}/contact/`, "sha256": "dfd778b99ea4da43d16dc984a6a8165e685f1a5dfb0a7fded070fb800f67d5f2" }
   ]
 };
 fs.writeFileSync(path.join(agentSkillsDir, 'index.json'), JSON.stringify(agentSkills, null, 2));
@@ -251,7 +251,7 @@ const mcpServerCard = {
       },
       {
         "name": "list_categories",
-        "description": "List all buggy vehicle categories (Estate Cruisers, Farm Utility, Outback Adventure)",
+        "description": "List all product categories (Electric Golf Buggies, Push/Pull Golf Buggies, Luxury Golf Carts, Off-Road Buggies, Kids Buggies, Batteries, Parts, Accessories, Used Golf Buggies)",
         "inputSchema": { "type": "object", "properties": {} }
       },
       {

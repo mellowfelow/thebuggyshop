@@ -60,6 +60,11 @@ const nextConfig: NextConfig = {
       { source: '/shop/off-road-buggies/can-am-maverick-commander-defender-limited-side-by-side/', destination: '/shop/off-road-buggies/can-am-maverick-side-by-side/', permanent: true },
       { source: '/shop/off-road-buggies/cfmoto-uforce-u10-pro-zforce-side-by-side/', destination: '/shop/off-road-buggies/cfmoto-uforce-u10-pro-side-by-side/', permanent: true },
       { source: '/shop/off-road-buggies/yamaha-wolverine-x2-850-rmax2-1000-side-by-side/', destination: '/shop/off-road-buggies/yamaha-wolverine-x2-850-1000-side-by-side/', permanent: true },
+      { source: '/off-road-buggies/side-by-side/', destination: '/shop/off-road-buggies/', permanent: true },
+      { source: '/electric-golf-buggies/', destination: '/shop/electric-golf-buggies/', permanent: true },
+      { source: '/accessories/seats-footboards/', destination: '/shop/parts/', permanent: true },
+      { source: '/golf-carts/4-6-seat/', destination: '/shop/4-6-seat/', permanent: true },
+      { source: '/golf-carts/lifted-all-terrain/', destination: '/shop/off-road-buggies/', permanent: true },
     ];
   },
   transpilePackages: ['motion'],

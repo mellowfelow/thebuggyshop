@@ -100,8 +100,8 @@ export default async function ProductPage({ params }) {
           "price": product.price,
           "priceValidUntil": `${new Date().getFullYear() + 1}-12-31`,
           ...(modifiedDate(`/shop/${product.category}/${product.slug}/`) ? { "validFrom": modifiedDate(`/shop/${product.category}/${product.slug}/`) } : {}),
-          ...(isVehicleProduct ? { "shippingDetails": { "@type": "OfferShippingDetails", "shippingRate": { "@type": "MonetaryAmount", "maxValue": highestFreight(product), "currency": SITE.currency }, "shippingDestination": { "@type": "DefinedRegion", "addressCountry": "AU" } } } : {}),
-          "hasMerchantReturnPolicy": { "@type": "MerchantReturnPolicy", "applicableCountry": "AU", "returnPolicyCategory": "https://schema.org/MerchantReturnUnspecified", "url": `https://${SITE.domain}/returns/` },
+          "shippingDetails": { "@type": "OfferShippingDetails", "shippingRate": { "@type": "MonetaryAmount", "maxValue": highestFreight(product), "currency": SITE.currency }, "shippingDestination": { "@type": "DefinedRegion", "addressCountry": "AU" }, "deliveryTime": { "@type": "ShippingDeliveryTime", "handlingTime": { "@type": "QuantitativeValue", "minValue": 1, "maxValue": 5, "unitCode": "d" }, "transitTime": { "@type": "QuantitativeValue", "minValue": 3, "maxValue": 15, "unitCode": "d" } } },
+          "hasMerchantReturnPolicy": { "@type": "MerchantReturnPolicy", "applicableCountry": "AU", "returnPolicyCategory": "https://schema.org/MerchantReturnFiniteReturnWindow", "merchantReturnDays": 30, "returnMethod": "https://schema.org/ReturnByMail", "url": `https://${SITE.domain}/returns/` },
           "availability": "https://schema.org/InStock",
           "itemCondition": product.condition === 'Used' || product.condition === 'Ex-Demo' ? "https://schema.org/UsedCondition" : "https://schema.org/NewCondition",
           "seller": {
