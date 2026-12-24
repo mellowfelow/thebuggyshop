@@ -593,23 +593,13 @@ export function enquiryNotificationEmail(enquiry, customBaseUrl) {
 /**
  * 5. Enquiry Reply Email (Sent by Admin via Reply Portal)
  */
-export function enquiryReplyEmail({ enquiry, replyMessage, adminName = 'The Buggy Shop Technical Desk' }) {
+export function enquiryReplyEmail({ enquiry, replyMessage }) {
   const ref = enquiry.id || 'TBS-ENQ';
 
+  // The greeting and sign-off come from the composer draft, so what the admin sees is what is sent.
+  // The message sits tight inside the div: pre-wrap would show any indentation around it.
   const body = `
-    <p style="margin-top: 0; font-size: 16px;">
-      Dear ${escapeHtml(enquiry.name || 'Valued Client')},
-    </p>
-
-    <div style="color: #0F172A; font-size: 15px; line-height: 1.7; margin: 16px 0 24px 0; white-space: pre-wrap;">
-      ${escapeHtml(replyMessage)}
-    </div>
-
-    <p style="margin: 24px 0 0 0; color: #334155; font-size: 14px;">
-      Warm regards,<br>
-      <strong>${escapeHtml(adminName)}</strong><br>
-      <span style="color: #64748B; font-size: 12px;">${escapeHtml(SITE.name)} &bull; ${escapeHtml(CONTACT.phoneDisplay || '0480 811 308')}</span>
-    </p>
+    <div style="color: #0F172A; font-size: 15px; line-height: 1.7; margin: 0 0 24px 0; white-space: pre-wrap;">${escapeHtml(replyMessage)}</div>
 
     ${divider()}
 
