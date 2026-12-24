@@ -312,7 +312,7 @@ export default function CheckoutClient() {
                   value={customerPhone}
                   id="co-phone" name="tel" autoComplete="tel" maxLength={40}
                   onChange={(e) => setCustomerPhone(e.target.value)}
-                  placeholder="e.g. 0480 812 034"
+                  placeholder="e.g. 0480 811 308"
                   required
                   className="w-full px-4 py-3 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-[#C5A880] focus:border-transparent bg-slate-50/50"
                 />

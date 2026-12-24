@@ -6,6 +6,7 @@ import { useAdminPasscode } from '@/src/components/admin/AdminPasscodeContext';
 import StatusBadge from '@/src/components/admin/StatusBadge';
 import CopyField from '@/src/components/CopyField';
 import { money } from '@/lib/order';
+import { waLinkTo, WA_HEADER } from '@/lib/whatsapp';
 import { SITE } from '@/src/config/site';
 
 export default function AdminOrderDetailPage({ params }) {
@@ -318,7 +319,7 @@ export default function AdminOrderDetailPage({ params }) {
             </p>
             {customer.phone && (
               <a
-                href={`https://wa.me/${customer.phone.replace(/[^0-9]/g, '')}`}
+                href={waLinkTo(customer.phone, `${WA_HEADER}\n\n`)}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="w-full inline-flex items-center justify-center gap-1.5 px-3.5 py-2 bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold rounded-lg transition-colors"

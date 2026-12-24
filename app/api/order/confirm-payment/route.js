@@ -61,7 +61,7 @@ export async function POST(request) {
       : undefined;
     const mail = await sendMail({
       to: adminDest,
-      subject: `[Receipt Submitted - verify] Order ${order.orderNumber || order.id} - ${order.customer?.name || 'Customer'}`,
+      subject: `${SITE.name}: [Receipt Submitted - verify] Order ${order.orderNumber || order.id} - ${order.customer?.name || 'Customer'}`,
       html: paymentConfirmationNotificationEmail(order, note, receipt ? 'cid:receipt' : '', baseUrl),
       replyTo: order.customer?.email,
       attachments,

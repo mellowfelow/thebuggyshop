@@ -56,7 +56,7 @@ A DC cart is not a bad cart. Older carts are often simple to repair, widely supp
 4. What range does the maker list, and on what terrain?
 5. Can you service it locally, and are parts easy to get?
 
-Our guide to [lithium versus lead-acid batteries](/blog/lifepo4-vs-lead-acid-battery-lifespan-australian-climate/) covers the battery side of the same decision. For help choosing, call 0480 812 034.
+Our guide to [lithium versus lead-acid batteries](/blog/lifepo4-vs-lead-acid-battery-lifespan-australian-climate/) covers the battery side of the same decision. For help choosing, call 0480 811 308.
 `;
 
 // ------------------------------------------------------------------ 2. used golf cart auction vs dealer
@@ -109,7 +109,7 @@ Compare warranties line by line. Our ex-fleet ${pl('ex-fleet-ezgo-rxv-48v-lithiu
 
 ## Which should you choose?
 
-If you are happy to inspect, repair and move a cart yourself, an auction or private sale can save money. If you want a tested cart with a warranty and delivery, buy from a dealer. Either way, read our [golf buggy buyer's guide](/blog/golf-buggy-for-sale-buyers-guide-australia/), look at [Club Car](/brands/club-car/), [Yamaha](/brands/yamaha/) and [E-Z-GO](/brands/ez-go/) carts, and call 0480 812 034 with questions.
+If you are happy to inspect, repair and move a cart yourself, an auction or private sale can save money. If you want a tested cart with a warranty and delivery, buy from a dealer. Either way, read our [golf buggy buyer's guide](/blog/golf-buggy-for-sale-buyers-guide-australia/), look at [Club Car](/brands/club-car/), [Yamaha](/brands/yamaha/) and [E-Z-GO](/brands/ez-go/) carts, and call 0480 811 308 with questions.
 `;
 
 // ------------------------------------------------------------------ 3. MGI zip vs ai
@@ -167,7 +167,7 @@ ${table(['If you...', 'Choose'], [
   ['Want a lower price on a remote buggy', 'Ex-demo Zip Navigator AT'],
 ])}
 
-Questions? Call 0480 812 034.
+Questions? Call 0480 811 308.
 `;
 
 // ------------------------------------------------------------------ 4. golf cart battery replacement cost
@@ -213,7 +213,7 @@ Every product states its own warranty. The ${pl('giant-48v-100ah-golf-cart-drop-
 5. Clean the trays and terminals, fit the new set and reconnect in the original order.
 6. Charge fully with the correct charger before the first drive.
 
-Lead-acid batteries contain acid. Wear gloves and eye protection, and ask us if you are unsure. Call 0480 812 034 to match a battery to your cart.
+Lead-acid batteries contain acid. Wear gloves and eye protection, and ask us if you are unsure. Call 0480 811 308 to match a battery to your cart.
 `;
 
 // ------------------------------------------------------------------ 5. golf buggy battery replacement
@@ -256,7 +256,7 @@ See every [golf buggy charger](/shop/chargers/).
 
 Do not put a lead-acid or lithium battery in the household bin. Take it to a battery recycling drop-off. Many battery retailers and council sites accept them.
 
-Need help matching a pack to your buggy? Call 0480 812 034, or browse [MGI buggies](/brands/mgi/) and [golf buggy batteries](/shop/batteries/).
+Need help matching a pack to your buggy? Call 0480 811 308, or browse [MGI buggies](/brands/mgi/) and [golf buggy batteries](/shop/batteries/).
 `;
 
 // ------------------------------------------------------------------ 6. repairs and servicing
@@ -300,7 +300,7 @@ Electrical faults are best left to someone who knows the system. The parts exist
 
 ## When to get professional help
 
-Call a specialist for controller faults, burning smells, brake problems or anything involving the battery pack's internals. Do not open a lithium pack. We sell parts and can help you identify the right one: call 0480 812 034. MGI owners can also see our [MGI spares](/brands/mgi/).
+Call a specialist for controller faults, burning smells, brake problems or anything involving the battery pack's internals. Do not open a lithium pack. We sell parts and can help you identify the right one: call 0480 811 308. MGI owners can also see our [MGI spares](/brands/mgi/).
 `;
 
 // ------------------------------------------------------------------ 7. kids off-road buggy guide
@@ -343,7 +343,7 @@ Kids buggies are built for private land and are not road registered, so they sho
 
 For older teens and adults who want more power, see our [dune buggies](/shop/dune-buggies/) and [off-road buggies](/shop/off-road-buggies/). The [Crossfire](/brands/crossfire/) range includes a 90cc twin-seat buggy for kids.
 
-Call 0480 812 034 to talk through which buggy suits your child.
+Call 0480 811 308 to talk through which buggy suits your child.
 `;
 
 const faq = (ids) => ids;

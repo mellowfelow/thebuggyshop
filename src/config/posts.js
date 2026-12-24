@@ -108,7 +108,7 @@ A low price can cost more later. Before you buy any cheap buggy, check four thin
 
 ## The bottom line
 
-If you only want to stop carrying your bag, start with a push buggy from ${$(F.push.min)}. If you want the buggy to do the pulling, an electric walk-behind from ${$(F.walk.min)} is the entry point. If budget is tight but you want electric, look at used and ex-demo stock first. Browse the whole range at [our shop](/shop/), or call 0480 812 034 and we will point you to the right model.
+If you only want to stop carrying your bag, start with a push buggy from ${$(F.push.min)}. If you want the buggy to do the pulling, an electric walk-behind from ${$(F.walk.min)} is the entry point. If budget is tight but you want electric, look at used and ex-demo stock first. Browse the whole range at [our shop](/shop/), or call 0480 811 308 and we will point you to the right model.
 `;
 
 // ------------------------------------------------------------------ 2. best electric golf buggies
@@ -193,7 +193,7 @@ Every electric buggy above uses a lithium battery. Lithium is lighter, charges f
 4. **Decide how hands-free you want to be.** Walk-behind is simple, remote control is easier, follow is hands-free.
 5. **Check the warranty.** New lithium buggies from us carry a 5-year LiFePO4 battery guarantee, and each product page lists the warranty for that model.
 
-Compare everything side by side in our [electric golf buggy range](/shop/electric-golf-buggies/), or call 0480 812 034 for advice.
+Compare everything side by side in our [electric golf buggy range](/shop/electric-golf-buggies/), or call 0480 811 308 for advice.
 `;
 
 // ------------------------------------------------------------------ 3. Aldi vs specialist
@@ -247,11 +247,11 @@ A buggy that costs a little less but needs a new battery in two years can end up
 
 ## If you already own a supermarket buggy
 
-If you have bought a special-buy buggy and need a battery, charger or wheels, check whether the part fits before you order. Our [chargers](/shop/chargers/), [batteries](/shop/batteries/) and [parts](/shop/parts/) pages list what we stock and the buggies they suit. If you are unsure, call 0480 812 034 with the model name and we will tell you honestly whether we can help.
+If you have bought a special-buy buggy and need a battery, charger or wheels, check whether the part fits before you order. Our [chargers](/shop/chargers/), [batteries](/shop/batteries/) and [parts](/shop/parts/) pages list what we stock and the buggies they suit. If you are unsure, call 0480 811 308 with the model name and we will tell you honestly whether we can help.
 
 ## What a specialist adds
 
-A specialist keeps the whole system available: the buggy, the charger, replacement batteries, wheels, umbrella holders and covers. In our shop you can find [spare parts](/shop/parts/), [lithium batteries](/shop/batteries/) and [accessories](/shop/accessories/) for the buggies we sell. When your order includes a buggy, accessories and parts are 5% off. New lithium buggies carry a 5-year LiFePO4 battery guarantee, and you can phone 0480 812 034 with questions.
+A specialist keeps the whole system available: the buggy, the charger, replacement batteries, wheels, umbrella holders and covers. In our shop you can find [spare parts](/shop/parts/), [lithium batteries](/shop/batteries/) and [accessories](/shop/accessories/) for the buggies we sell. When your order includes a buggy, accessories and parts are 5% off. New lithium buggies carry a 5-year LiFePO4 battery guarantee, and you can phone 0480 811 308 with questions.
 
 ## Alternatives at similar prices
 
@@ -259,7 +259,7 @@ If you are comparing a budget electric buggy, start with our walk-behind range. 
 
 ## The bottom line
 
-A low price is only a good price if the buggy is still working in three years. Use the five checks to compare any special-buy buggy with a specialist model. If you would like a second opinion on a model you are considering, call us on 0480 812 034.
+A low price is only a good price if the buggy is still working in three years. Use the five checks to compare any special-buy buggy with a specialist model. If you would like a second opinion on a model you are considering, call us on 0480 811 308.
 `;
 
 // ------------------------------------------------------------------ 4. electric golf carts pillar
@@ -329,7 +329,7 @@ See the full [battery range](/shop/batteries/).
 
 ## Charging
 
-Plug the charger that suits your battery into a power outlet and leave it until it finishes. Lithium and lead-acid batteries need different chargers, so never swap them. We stock lithium and lead-acid chargers and leads at [our chargers page](/shop/chargers/), and we can confirm the right one if you call 0480 812 034.
+Plug the charger that suits your battery into a power outlet and leave it until it finishes. Lithium and lead-acid batteries need different chargers, so never swap them. We stock lithium and lead-acid chargers and leads at [our chargers page](/shop/chargers/), and we can confirm the right one if you call 0480 811 308.
 
 ## Road rules and registration
 
@@ -382,7 +382,7 @@ When you inspect any used cart, check the battery age and type, the condition of
 4. If you want road use, confirm the model's compliance and your state rules first.
 5. Ask about delivery, the warranty and spare parts before you pay.
 
-Browse the [golf cart range](/shop/luxury-golf-carts/) or call 0480 812 034, and we will help you match a cart to your property.
+Browse the [golf cart range](/shop/luxury-golf-carts/) or call 0480 811 308, and we will help you match a cart to your property.
 `;
 
 // ------------------------------------------------------------------ 5. electric buggy for adults pillar
@@ -450,7 +450,7 @@ This guide is about adult electric buggies. For young riders we have a separate 
 
 ## Licence, registration and where you can drive
 
-Rules depend on where you drive. On public roads you need a licence and a registered, compliant vehicle. On private land such as a farm, estate or golf course, road licence rules apply differently, and clubs or insurers may set their own. Check with your state road authority before you buy, and read our [registration guide](/blog/conditional-road-registration-guide-qld-nsw-vic/). If you are unsure, call 0480 812 034.
+Rules depend on where you drive. On public roads you need a licence and a registered, compliant vehicle. On private land such as a farm, estate or golf course, road licence rules apply differently, and clubs or insurers may set their own. Check with your state road authority before you buy, and read our [registration guide](/blog/conditional-road-registration-guide-qld-nsw-vic/). If you are unsure, call 0480 811 308.
 
 ## What it costs to own
 
@@ -476,7 +476,7 @@ ${table(['If you want to...', 'Choose', 'From'], [
   ['Haul tools or supplies', 'Electric utility cart', $(P['ecar-lithium-a2-utility-cart'].price)],
 ])}
 
-Start with the [full shop](/shop/), or call 0480 812 034 and tell us how you plan to use it.
+Start with the [full shop](/shop/), or call 0480 811 308 and tell us how you plan to use it.
 `;
 
 // ------------------------------------------------------------------ 6-8. existing posts, rewritten with verified facts
@@ -520,7 +520,7 @@ Freight is calculated at checkout from your delivery postcode and what you order
 
 ## Next step
 
-Browse the [whole shop](/shop/) or read our [electric golf buggy comparison](/blog/best-electric-golf-buggies-australia/). If you would like help choosing, call 0480 812 034.
+Browse the [whole shop](/shop/) or read our [electric golf buggy comparison](/blog/best-electric-golf-buggies-australia/). If you would like help choosing, call 0480 811 308.
 `;
 
 const rego = `
@@ -545,7 +545,7 @@ Each product page lists top speed and compliance wording for that model. If you 
 3. Choose a model marked road compliant, and ask us for its compliance details.
 4. Check insurance with your insurer, because requirements vary.
 
-See our [golf cart range](/shop/luxury-golf-carts/), read the [electric golf cart guide](/blog/electric-golf-carts-australia-guide/), or call 0480 812 034.
+See our [golf cart range](/shop/luxury-golf-carts/), read the [electric golf cart guide](/blog/electric-golf-carts-australia-guide/), or call 0480 811 308.
 `;
 
 const lifepo4 = `
@@ -577,7 +577,7 @@ ${table(['Option', 'Type', 'Price'], [
   [pl('mgi-24v-380wh-click-and-go-lithium-battery'), 'Lithium for MGI buggies', $(P['mgi-24v-380wh-click-and-go-lithium-battery'].price)],
 ])}
 
-New lithium golf buggies and carts from us carry a 5-year LiFePO4 battery guarantee. See the full [battery range](/shop/batteries/), or call 0480 812 034 to match a battery to your buggy or cart.
+New lithium golf buggies and carts from us carry a 5-year LiFePO4 battery guarantee. See the full [battery range](/shop/batteries/), or call 0480 811 308 to match a battery to your buggy or cart.
 `;
 
 const wc = (s) => s.trim().split(/\s+/).length;

@@ -294,7 +294,7 @@ function SendPaymentEmailContent() {
                       type="text"
                       value={customerPhone}
                       onChange={(e) => setCustomerPhone(e.target.value)}
-                      placeholder="0400 000 000"
+                      placeholder="0480 811 308"
                       className="w-full bg-slate-900 border border-slate-700 rounded px-2 py-1 text-xs text-white"
                     />
                   </div>

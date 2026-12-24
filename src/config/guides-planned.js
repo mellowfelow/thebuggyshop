@@ -94,7 +94,7 @@ If you are a beginner or mid-handicapper, cavity-back irons are the better choic
 3. **Try before you buy.** Hit a few balls with the set, or at least compare the feel and weight to your current clubs.
 4. **Think about what else is in the bag.** If you carry hybrids instead of long irons, you may only need a 6-iron-to-pitching-wedge set.
 
-See our [golf clubs range](/shop/golf-clubs/) or call 0480 812 034 for advice on which irons suit your game.
+See our [golf clubs range](/shop/golf-clubs/) or call 0480 811 308 for advice on which irons suit your game.
 `;
 
 // ---------------------------------------------------------------- 2. Golf Sticks and Golf Bats Explained
@@ -158,7 +158,7 @@ See the [bags range](/shop/bags/) and our guide on [how to choose a golf bag](/b
 - Store clubs in a dry place, away from extreme heat.
 - Use headcovers on your driver and woods to protect them in transit.
 
-Browse all [golf clubs](/shop/golf-clubs/) or call 0480 812 034 for help choosing the right sticks for your game.
+Browse all [golf clubs](/shop/golf-clubs/) or call 0480 811 308 for help choosing the right sticks for your game.
 `;
 
 // ---------------------------------------------------------------- 3. Men's Golf Club Sets Guide
@@ -223,7 +223,7 @@ Spend the minimum needed to get decent quality, play enough rounds to know what 
 - [Practice aids](/shop/practice-aids/): hitting mats from ${price('golf-putting-mat')}, nets from ${price('golf-practice-hitting-net')}
 - [Rangefinder](/shop/rangefinders-gps/): GPS watches from ${price('shot-scope-g5-gps-golf-watch')}, laser rangefinders from ${price('precision-pro-nx7-golf-rangefinder')}
 
-Browse the full [golf club range](/shop/golf-clubs/) or call 0480 812 034 for advice.
+Browse the full [golf club range](/shop/golf-clubs/) or call 0480 811 308 for advice.
 `;
 
 // ---------------------------------------------------------------- 4. Small and Lightweight Golf Bags
@@ -291,7 +291,7 @@ Six clubs is enough for a practice round or a quick nine holes. Add a 3 hybrid a
 
 If you prefer a buggy but still want a compact bag, any small bag mounts on a push or electric buggy. A buggy carries the weight, so the bag's size matters more than its straps. Push buggies in our range start at ${$(F.push.min)} and electric buggies from ${$(F.walk.min)}. See [push buggies](/shop/push-pull-golf-buggies/) and [electric buggies](/shop/electric-golf-buggies/).
 
-Browse the [bags range](/shop/bags/) and the [accessories range](/shop/accessories/), or call 0480 812 034 for advice.
+Browse the [bags range](/shop/bags/) and the [accessories range](/shop/accessories/), or call 0480 811 308 for advice.
 `;
 
 // ---------------------------------------------------------------- 5. Golf Club Settings Explained
@@ -357,7 +357,7 @@ Adjusting settings does not replace a golf lesson or a proper fitting. Settings 
 - ${pl('beginner-complete-golf-club-set-12-piece', 'Beginner Complete Set')} — ${price('beginner-complete-golf-club-set-12-piece')}
 - [Rangefinders and GPS](/shop/rangefinders-gps/) from ${price('shot-scope-g5-gps-golf-watch')}
 
-Browse the [golf clubs range](/shop/golf-clubs/) or call 0480 812 034 for advice on fitting and settings.
+Browse the [golf clubs range](/shop/golf-clubs/) or call 0480 811 308 for advice on fitting and settings.
 `;
 
 // ---------------------------------------------------------------- 6. Putter Fitting Guide
@@ -422,7 +422,7 @@ You can do a rough check at home with the steps above. For a precise fit, a club
 
 A fitted putter only helps if you practise with it. A ${pl('golf-putting-mat', 'Golf Putting Mat')} at ${price('golf-putting-mat')} lets you work on your stroke at home. See our [practice aids range](/shop/practice-aids/).
 
-Browse [putters and wedges](/shop/wedges-and-putters/) or call 0480 812 034 for advice.
+Browse [putters and wedges](/shop/wedges-and-putters/) or call 0480 811 308 for advice.
 `;
 
 // ---------------------------------------------------------------- 7. Custom Golf Buggy Upgrades Guide
@@ -486,7 +486,7 @@ The best upgrades — winter wheels and an umbrella holder — cost under $200 c
 
 The upgrades that rarely pay off are cosmetic ones that do not improve function. Focus on what makes your round easier, not what looks different.
 
-Browse [parts](/shop/parts/), [accessories](/shop/accessories/) and [batteries](/shop/batteries/), or call 0480 812 034 for advice on what fits your buggy.
+Browse [parts](/shop/parts/), [accessories](/shop/accessories/) and [batteries](/shop/batteries/), or call 0480 811 308 for advice on what fits your buggy.
 `;
 
 // ---------------------------------------------------------------- 8. Golf Buggy Insurance Australia
@@ -543,7 +543,7 @@ If you plan to register a golf cart for road use, read our [conditional road reg
 
 This guide is general information, not financial advice. Always read the Product Disclosure Statement (PDS) of any insurance policy and speak to a licensed insurance adviser if you are unsure.
 
-Browse our [golf cart range](/shop/luxury-golf-carts/) or call 0480 812 034 for buying advice.
+Browse our [golf cart range](/shop/luxury-golf-carts/) or call 0480 811 308 for buying advice.
 `;
 
 // ---------------------------------------------------------------- 9. Petrol vs Electric Golf Buggy
@@ -604,7 +604,7 @@ If you choose electric, the battery type matters. Lithium (LiFePO4) batteries ar
 
 For golf course and suburban use, electric is the better choice for most buyers. For remote farm or heavy-duty use where recharging is impractical, petrol still has a place. Consider where you will use it, how often and how much you want to spend on maintenance.
 
-Browse the [electric golf buggy range](/shop/electric-golf-buggies/) or call 0480 812 034 for advice.
+Browse the [electric golf buggy range](/shop/electric-golf-buggies/) or call 0480 811 308 for advice.
 `;
 
 // ---------------------------------------------------------------- 10. Golf Cart Brands Australia Compared
@@ -666,7 +666,7 @@ Tomberlin's E-Merge range covers personal, lifted and premium carts. The Ghostha
 4. **Battery type.** Most new carts now ship with lithium. Used carts may still have lead-acid — budget for a lithium upgrade if needed.
 5. **Seats and size.** Two seats for the course, four to six for estates and resorts.
 
-Browse the [golf cart range](/shop/luxury-golf-carts/) and [used carts](/shop/used-golf-buggies/), or call 0480 812 034 for brand advice.
+Browse the [golf cart range](/shop/luxury-golf-carts/) and [used carts](/shop/used-golf-buggies/), or call 0480 811 308 for brand advice.
 `;
 
 // ---------------------------------------------------------------- 11. Push vs Electric Golf Buggy
@@ -727,7 +727,7 @@ ${table(['Model', 'Type', 'Price'], [
 
 Yes. Some golfers start with a push buggy and upgrade to electric after a season. The push buggy keeps its resale value well, and the switch is straightforward. If you are unsure, start with a push buggy and see how often you wish it had a motor.
 
-Browse [push golf buggies](/shop/push-pull-golf-buggies/) and [electric golf buggies](/shop/electric-golf-buggies/), or call 0480 812 034 for advice.
+Browse [push golf buggies](/shop/push-pull-golf-buggies/) and [electric golf buggies](/shop/electric-golf-buggies/), or call 0480 811 308 for advice.
 `;
 
 // ---------------------------------------------------------------- 12. How to Fold and Transport a Golf Buggy
@@ -786,7 +786,7 @@ ${table(['Model', 'Fold size', 'Weight', 'Price'],
 
 A travel cover keeps the buggy clean in transit and protects the car interior. Our ${pl('golf-buggy-travel-storage-cover-and-wheel-bags', 'Travel Cover and Wheel Bags')} is ${price('golf-buggy-travel-storage-cover-and-wheel-bags')}.
 
-Browse [push golf buggies](/shop/push-pull-golf-buggies/) and [electric golf buggies](/shop/electric-golf-buggies/), or call 0480 812 034 for advice on which model fits your car.
+Browse [push golf buggies](/shop/push-pull-golf-buggies/) and [electric golf buggies](/shop/electric-golf-buggies/), or call 0480 811 308 for advice on which model fits your car.
 `;
 
 // ---------------------------------------------------------------- 13. 2, 4 or 6 Seats? Choosing the Right Golf Cart Size
@@ -850,7 +850,7 @@ ${table(['Question', '2-seat', '4-seat', '6-seat'], [
 
 Used and ex-lease carts are a cost-effective way to get a larger cart. Two-seat used carts in our range start at ${$(F.usedCart.min)}. See the [used cart range](/shop/used-golf-buggies/).
 
-Browse the [golf cart range](/shop/luxury-golf-carts/) or call 0480 812 034 for sizing advice.
+Browse the [golf cart range](/shop/luxury-golf-carts/) or call 0480 811 308 for sizing advice.
 `;
 
 // ---------------------------------------------------------------- 14. Charging a Golf Buggy Battery
@@ -898,7 +898,7 @@ Always match the charger to the battery voltage and chemistry. A 12V lithium cha
 
 Lithium buggy batteries from ${lo(lithiumBat)} to ${hi(lithiumBat)}. Golf cart battery sets from ${lo(cartSets)} to ${hi(cartSets)}. All lithium packs carry a 5-year Australian replacement warranty.
 
-Browse [chargers](/shop/chargers/) and [batteries](/shop/batteries/), or call 0480 812 034 for battery advice. See also our [LiFePO4 vs lead-acid guide](/blog/lifepo4-vs-lead-acid-battery-lifespan-australian-climate/).
+Browse [chargers](/shop/chargers/) and [batteries](/shop/batteries/), or call 0480 811 308 for battery advice. See also our [LiFePO4 vs lead-acid guide](/blog/lifepo4-vs-lead-acid-battery-lifespan-australian-climate/).
 `;
 
 // ---------------------------------------------------------------- 15. Electric Utility Carts for Farms, Vineyards and Resorts
@@ -952,7 +952,7 @@ Electric utility carts suit properties where quiet operation, low maintenance an
 
 Electric utility carts run on lithium or lead-acid batteries. Lithium batteries are lighter, last longer and charge faster. Our lithium cart battery sets start at ${lo(cartSets)}. All lithium packs carry a 5-year Australian replacement warranty. See the [battery range](/shop/batteries/) and the [LiFePO4 vs lead-acid guide](/blog/lifepo4-vs-lead-acid-battery-lifespan-australian-climate/).
 
-Browse the [utility cart range](/shop/luxury-golf-carts/) and [farm buggies](/shop/farm-buggies/), or call 0480 812 034 for advice.
+Browse the [utility cart range](/shop/luxury-golf-carts/) and [farm buggies](/shop/farm-buggies/), or call 0480 811 308 for advice.
 `;
 
 // ---------------------------------------------------------------- EXPORT

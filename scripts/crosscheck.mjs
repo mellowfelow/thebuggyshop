@@ -101,7 +101,7 @@ const { BRANDS } = await imp('src/config/brands.js');
 // ---------------------------------------------------------------- B20 WhatsApp website line + AI access
 {
   // waLinkTo (admin -> customer) is the only other builder; every customer -> shop link must go through src/config/waLink.js.
-  const allowed = new Set(['src/config/waLink.js', 'lib/whatsapp.js', 'app/admin/orders/[id]/page.jsx']);
+  const allowed = new Set(['src/config/waLink.js', 'lib/whatsapp.js']);
   const inline = codeFiles.filter((f) => !f.startsWith('scripts/') && !allowed.has(f.replace(/\\/g, '/')) && /wa\.me\//.test(read(f)));
   inline.length ? fail('B20a', `WhatsApp link built without the website line (use waLink): ${inline.join(', ')}`) : pass('B20a', 'customer WhatsApp links all use waLink');
   const robots = read('public/robots.txt');

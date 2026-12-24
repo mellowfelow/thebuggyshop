@@ -109,7 +109,7 @@ export default function ContactFormClient() {
             type="tel"
             name="phone"
             required
-            placeholder="e.g. 0480 812 034"
+            placeholder="e.g. 0480 811 308"
             className="w-full px-3.5 py-3 rounded-xl bg-[#F0F3F1] border border-[#DDE4DF] text-[#0E2A1E] placeholder:text-[#8A9C92] focus:outline-hidden focus:ring-1 focus:ring-[#C5A265]"
           />
         </div>

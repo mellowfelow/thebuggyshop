@@ -155,7 +155,7 @@ export async function POST(request) {
         const adminEmailHtml = orderNotificationEmail(orderRecord, baseUrl);
         shopNotified = (await sendMail({
           to: adminDest,
-          subject: `[New Order ${orderNumber}] ${buyer.name} - ${channel === 'whatsapp' ? 'WhatsApp' : 'Web'} Checkout`,
+          subject: `${SITE.name}: [New Order ${orderNumber}] ${buyer.name} - ${channel === 'whatsapp' ? 'WhatsApp' : 'Web'} Checkout`,
           html: adminEmailHtml,
           replyTo: buyer.email,
         })).sent;
@@ -236,7 +236,7 @@ export async function POST(request) {
 
     await sendMail({
       to: destEmail,
-      subject: `[${type === 'wholesale' ? 'Wholesale Enquiry' : 'Customer Enquiry'}] ${name} - ${subject || 'The Buggy Shop'}`,
+      subject: `${SITE.name}: [${type === 'wholesale' ? 'Wholesale Enquiry' : 'Customer Enquiry'}] ${name} - ${enquiryRecord.subject}`,
       html: enquiryNotificationEmail(enquiryRecord, baseUrl),
       replyTo: email,
     });
