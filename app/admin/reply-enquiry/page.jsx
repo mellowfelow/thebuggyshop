@@ -9,7 +9,8 @@ import { SITE, CONTACT } from '@/src/config/site';
 function ReplyEnquiryContent() {
   const searchParams = useSearchParams();
   const router = useRouter();
-  const id = searchParams.get('id');
+  // Enquiry emails and the dashboard link with ?enquiryId=, the enquiry pages with ?id=.
+  const id = searchParams.get('id') || searchParams.get('enquiryId');
   const { passcode } = useAdminPasscode();
 
   const [enquiry, setEnquiry] = useState(null);

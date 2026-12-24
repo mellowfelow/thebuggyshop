@@ -3,7 +3,7 @@ import { checkAdminPasscode } from '@/lib/adminAuth';
 import { getEnquiry, markEnquiryReplied } from '@/lib/enquiryStore';
 import { sendMail } from '@/lib/mailer';
 import { enquiryReplyEmail } from '@/utils/emailTemplates';
-import { CONTACT, FORMS } from '@/src/config/site';
+import { CONTACT, FORMS, SITE } from '@/src/config/site';
 
 export async function POST(request) {
   const authError = checkAdminPasscode(request);
@@ -33,8 +33,8 @@ export async function POST(request) {
     const adminFrom = process.env.CONTACT_EMAIL || FORMS.destinations?.contact || CONTACT.email;
     const sendResult = await sendMail({
       to: enquiry.email,
-      subject: `Re: ${enquiry.subject || 'Your Enquiry to The Buggy Shop'}`,
-      html: enquiryReplyEmail(enquiry, replyMessage),
+      subject: `${SITE.name}: Re: ${enquiry.subject || 'Your Enquiry'}`,
+      html: enquiryReplyEmail({ enquiry, replyMessage }),
       replyTo: adminFrom,
     });
 
